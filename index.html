@@ -110,8 +110,51 @@
 
     /* ---------- Pipeline (sticky scrollytelling) ---------- */
     .pipeline { background: var(--tile); padding: 0; }
-    .pipe-intro { padding: 120px 22px 40px; text-align: center; }
-    .pipe-intro .subhead { margin-left: auto; margin-right: auto; }
+    .proj-head { padding-top: 120px; }
+    .proj-num { font-family: var(--mono); font-size: 12px; color: var(--ink-3); letter-spacing: .04em; }
+    .featured { margin-top: 48px; max-width: var(--max); }
+    .featured h3 { font-size: clamp(26px, 3vw, 34px); font-weight: 600; letter-spacing: -0.025em; margin-top: 8px; }
+    .featured p { font-size: 17px; color: var(--ink-2); margin-top: 10px; max-width: 720px; }
+    .featured .stack span, .proj .stack span { background: var(--bg); }
+    .run-hint { display: inline-flex; align-items: center; gap: 6px; margin-top: 22px; font-size: 14px; color: var(--ink-3); }
+    .run-hint svg { width: 14px; height: 14px; }
+    .pipe-label { font-family: var(--mono); font-size: 12px; color: var(--ink-3); margin-bottom: 8px; }
+    .proj-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; padding-bottom: 120px; }
+    .proj .window { box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 12px 32px rgba(0,0,0,.07); }
+    .proj-text { padding: 22px 4px 0; }
+    .proj-text h3 { font-size: 22px; font-weight: 600; letter-spacing: -0.02em; margin-top: 6px; }
+    .proj-text p { font-size: 16px; color: var(--ink-2); margin-top: 8px; }
+    .viz { display: block; width: 100%; height: auto; padding: 8px 6px; }
+    .viz .grid { stroke: #dcdde0; }
+    .viz .lbl { font-family: var(--mono); font-size: 10px; fill: var(--ink-3); }
+    .viz .lbl.strong { fill: var(--ink); font-weight: 500; }
+    .viz .lbl.old { text-decoration: line-through; }
+    .viz .draw { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.2s var(--ease) var(--d, .1s); }
+    .viz .dash { fill: none; stroke: var(--ink); stroke-width: 2; stroke-dasharray: 5 5; }
+    .viz .band { fill: var(--ink); opacity: 0; }
+    .viz .today { stroke: var(--line); stroke-dasharray: 3 4; }
+    .viz .dot { fill: var(--ink); }
+    .viz .fade { opacity: 0; transition: opacity .6s var(--ease) var(--d, .2s); }
+    .viz .sheet { fill: #f4f5f6; stroke: var(--line); }
+    .viz .ink { fill: #9fa1a7; } .viz .ink2 { fill: #d3d4d8; }
+    .viz .page { transform-box: view-box; transform-origin: 200px 80px; transform: rotate(-7deg); transition: transform 1s var(--ease) .2s; }
+    .viz .box { fill: none; stroke: var(--ink); stroke-width: 1.3; stroke-dasharray: 3 2; opacity: 0; transition: opacity .4s var(--ease) var(--d); }
+    .viz .nodes circle { fill: var(--ink); opacity: 0; transform-box: fill-box; transform-origin: center; transform: scale(0); transition: opacity .3s var(--ease) var(--d), transform .4s var(--ease) var(--d); }
+    .viz .limit { stroke: var(--ink-3); stroke-dasharray: 4 4; }
+    .viz .bar { fill: #c9cbcf; transform-box: fill-box; transform-origin: bottom; transform: scaleY(0); transition: transform .7s var(--ease) var(--d); }
+    .viz .bar.flag { fill: var(--ink); }
+    .proj.in .viz .draw { stroke-dashoffset: 0; }
+    .proj.in .viz .fade { opacity: 1; }
+    .proj.in .viz .band { opacity: .08; transition: opacity .6s var(--ease) var(--d); }
+    .proj.in .viz .page { transform: none; }
+    .proj.in .viz .box { opacity: 1; }
+    .proj.in .viz .nodes circle { opacity: 1; transform: none; }
+    .proj.in .viz .bar { transform: none; }
+    @media (max-width: 900px) { .proj-grid { grid-template-columns: 1fr; } }
+    @media (prefers-reduced-motion: reduce) {
+      .viz .draw { stroke-dashoffset: 0; } .viz .fade, .viz .box, .viz .nodes circle { opacity: 1; transform: none; }
+      .viz .band { opacity: .08; } .viz .page, .viz .bar { transform: none; }
+    }
     .pipe-track { height: 420vh; position: relative; }
     .pipe-sticky {
       position: sticky; top: 60px; height: calc(100vh - 60px);
@@ -205,7 +248,7 @@
     /* ---------- Responsive ---------- */
     @media (max-width: 900px) {
       .pipe-grid { grid-template-columns: 1fr; gap: 20px; }
-      .steps { order: 2; }
+      .steps-col { order: 2; }
       .step { display: none; padding: 0; }
       .step.on { display: block; }
       .step .bar { display: none; }
@@ -254,8 +297,8 @@
     <div class="nav-inner">
       <a href="#top" class="logo" aria-label="Ramiz Hajj, back to top">RH</a>
       <ul class="nav-links" id="navLinks">
-        <li><a href="#pipeline">What I Do</a></li>
         <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
         <li><a href="#skills">Skills</a></li>
       </ul>
       <a href="#contact" class="nav-cta">Contact</a>
@@ -290,100 +333,13 @@
         <a class="btn btn-line" href="https://www.linkedin.com/in/ramizhajj/" target="_blank" rel="noopener">LinkedIn</a>
       </div>
     </div>
-    <a href="#pipeline" class="scroll-cue" id="scrollCue">Scroll
+    <a href="#experience" class="scroll-cue" id="scrollCue">Scroll
       <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m3 6 5 5 5-5"/></svg>
     </a>
   </header>
 
-  <!-- ================= PIPELINE ================= -->
-  <section id="pipeline" class="pipeline">
-    <div class="wrap pipe-intro">
-      <div class="eyebrow reveal">What I do</div>
-      <h2 class="headline reveal d1">From raw bytes<br />to real answers.</h2>
-      <p class="subhead reveal d2">Scroll to run a pipeline like the ones I build every day.</p>
-    </div>
-    <div class="pipe-track" id="pipeTrack">
-      <div class="pipe-sticky">
-        <div class="wide pipe-grid">
-          <ol class="steps" id="steps">
-            <li class="step on">
-              <div class="bar"><i></i></div>
-              <h3><small>01</small>Extract</h3>
-              <p>Pull terabytes of binary flight sensor data off the aircraft. Raw bytes: nobody can read them yet.</p>
-            </li>
-            <li class="step">
-              <div class="bar"><i></i></div>
-              <h3><small>02</small>Transform</h3>
-              <p>A high-performance Python ETL pipeline decodes every frame into human-readable values. What took months now takes days.</p>
-            </li>
-            <li class="step">
-              <div class="bar"><i></i></div>
-              <h3><small>03</small>Load</h3>
-              <p>Clean rows land in an MSSQL database I designed: 18+ tables and millions of rows of per-second telemetry.</p>
-            </li>
-            <li class="step">
-              <div class="bar"><i></i></div>
-              <h3><small>04</small>Visualize</h3>
-              <p>Tableau dashboards and forecasts turn the data into decisions, like ordering parts before a failure happens.</p>
-            </li>
-          </ol>
-          <div class="window" aria-hidden="true">
-            <div class="win-bar"><div class="dots"><i></i><i></i><i></i></div><div class="win-title" id="winTitle">sensor_042.bin</div></div>
-            <div class="win-body">
-              <table class="tbl" id="tbl">
-                <thead id="thead" style="opacity:0"><tr><th>time</th><th>alt_ft</th><th>speed_kt</th><th>temp_c</th></tr></thead>
-                <tbody id="tbody"></tbody>
-              </table>
-              <div class="win-meta"><span id="metaL">0 bytes read</span><span class="chip" id="chip">✓ loaded · MSSQL</span></div>
-              <div class="chart">
-                <div class="lbl"><span>altitude · ft</span><span id="chartLbl">waiting for data…</span></div>
-                <svg viewBox="0 0 400 120" preserveAspectRatio="none">
-                  <line x1="0" y1="119.5" x2="400" y2="119.5" stroke="#dcdde0" />
-                  <line x1="0" y1="60" x2="400" y2="60" stroke="#e3e4e7" />
-                  <path id="area" fill="#2c2d30" opacity="0" />
-                  <path id="line" fill="none" stroke="#2c2d30" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
-                </svg>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <p class="pipe-note">Simulated data, for illustration only.</p>
-  </section>
-
-  <!-- ================= NUMBERS ================= -->
-  <section id="impact">
-    <div class="wrap">
-      <div class="eyebrow reveal">Impact</div>
-      <h2 class="headline reveal d1">The numbers so far.</h2>
-      <div class="bento">
-        <div class="tile dark span-4 span-wide-m reveal">
-          <div class="big"><span data-count="5">0</span>+ TB</div>
-          <div class="cap">of binary flight sensor data processed by a <b>Python ETL pipeline</b> I led, cutting a months-long process to days.</div>
-        </div>
-        <div class="tile span-2 reveal d1">
-          <div class="big"><span data-count="90">0</span>%</div>
-          <div class="cap">shorter test cycles from automated UAV test scripts.</div>
-        </div>
-        <div class="tile span-2 reveal">
-          <div class="big"><span data-count="18">0</span>+</div>
-          <div class="cap">tables in an MSSQL telemetry database used across two programs.</div>
-        </div>
-        <div class="tile span-2 reveal d1">
-          <div class="big"><span data-count="1000">0</span>+</div>
-          <div class="cap">users on SLEAP, whose vision backend I moved to PyTorch.</div>
-        </div>
-        <div class="tile span-2 reveal d2">
-          <div class="big"><span data-count="3">0</span> yr</div>
-          <div class="cap">failure forecasts built from 4+ GB of maintenance data each month.</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- ================= EXPERIENCE ================= -->
-  <section id="experience" style="padding-top:40px">
+  <section id="experience">
     <div class="wrap">
       <div class="eyebrow reveal">Experience</div>
       <h2 class="headline reveal d1">Where I've worked.</h2>
@@ -443,6 +399,201 @@
           </div>
         </article>
 
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PROJECTS ================= -->
+  <section id="projects" class="pipeline">
+    <div class="wrap proj-head">
+      <div class="eyebrow reveal">Projects</div>
+      <h2 class="headline reveal d1">Things I've built.</h2>
+    </div>
+    <div class="wrap featured reveal">
+      <div class="proj-num">01 · Featured</div>
+      <h3>End-to-End Flight Data Pipeline</h3>
+      <p>As lead data engineer, I built a high-performance Python ETL pipeline that decodes 5+ TB of binary flight sensor data and loads it into an 18+ table MSSQL database. That database powers an application engineers use across two programs. What took months now takes days.</p>
+      <div class="stack"><span>Python</span><span>ETL</span><span>MSSQL</span><span>Schema Design</span></div>
+      <div class="run-hint">Scroll to run it <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m3 6 5 5 5-5"/></svg></div>
+    </div>
+    <div class="pipe-track" id="pipeTrack">
+      <div class="pipe-sticky">
+        <div class="wide pipe-grid">
+          <div class="steps-col">
+          <div class="pipe-label">Project 01 · Flight Data Pipeline</div>
+          <ol class="steps" id="steps">
+            <li class="step on">
+              <div class="bar"><i></i></div>
+              <h3><small>01</small>Extract</h3>
+              <p>Read 5+ TB of raw binary flight sensor data. Nobody can read it yet.</p>
+            </li>
+            <li class="step">
+              <div class="bar"><i></i></div>
+              <h3><small>02</small>Transform</h3>
+              <p>A high-performance Python ETL pipeline decodes every frame into human-readable values. What took months now takes days.</p>
+            </li>
+            <li class="step">
+              <div class="bar"><i></i></div>
+              <h3><small>03</small>Load</h3>
+              <p>Clean rows land in an MSSQL database I designed: 18+ tables and millions of rows of per-second telemetry.</p>
+            </li>
+            <li class="step">
+              <div class="bar"><i></i></div>
+              <h3><small>04</small>Serve</h3>
+              <p>The database powers an application that engineers across two programs use to query and plot flight telemetry.</p>
+            </li>
+          </ol>
+          </div>
+          <div class="window" aria-hidden="true">
+            <div class="win-bar"><div class="dots"><i></i><i></i><i></i></div><div class="win-title" id="winTitle">sensor_042.bin</div></div>
+            <div class="win-body">
+              <table class="tbl" id="tbl">
+                <thead id="thead" style="opacity:0"><tr><th>time</th><th>alt_ft</th><th>speed_kt</th><th>temp_c</th></tr></thead>
+                <tbody id="tbody"></tbody>
+              </table>
+              <div class="win-meta"><span id="metaL">0 bytes read</span><span class="chip" id="chip">✓ loaded · MSSQL</span></div>
+              <div class="chart">
+                <div class="lbl"><span>altitude · ft</span><span id="chartLbl">waiting for data…</span></div>
+                <svg viewBox="0 0 400 120" preserveAspectRatio="none">
+                  <line x1="0" y1="119.5" x2="400" y2="119.5" stroke="#dcdde0" />
+                  <line x1="0" y1="60" x2="400" y2="60" stroke="#e3e4e7" />
+                  <path id="area" fill="#2c2d30" opacity="0" />
+                  <path id="line" fill="none" stroke="#2c2d30" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="pipe-note">Simulated data, for illustration only.</p>
+    <div class="wrap proj-grid">
+
+      <article class="proj reveal">
+        <div class="window">
+          <div class="win-bar"><div class="dots"><i></i><i></i><i></i></div><div class="win-title">forecast.py</div></div>
+          <svg class="viz" viewBox="0 0 400 160" aria-hidden="true">
+            <line class="grid" x1="10" y1="40" x2="390" y2="40"/><line class="grid" x1="10" y1="80" x2="390" y2="80"/><line class="grid" x1="10" y1="120" x2="390" y2="120"/>
+            <line class="today" x1="250" y1="18" x2="250" y2="142"/>
+            <text class="lbl" x="256" y="28">today</text>
+            <path class="band fade" style="--d:.9s" d="M250 82 L280 70 L310 62 L340 50 L370 42 L390 36 L390 72 L370 76 L340 80 L310 86 L280 88 Z"/>
+            <path class="draw" pathLength="1" d="M10 112 L40 104 L70 112 L100 96 L130 101 L160 88 L190 93 L220 79 L250 82"/>
+            <path class="dash fade" style="--d:.8s" d="M250 82 L280 79 L310 74 L340 65 L370 59 L390 54"/>
+            <circle class="dot fade" style="--d:1.2s" cx="390" cy="54" r="4"/>
+            <text class="lbl fade" style="--d:1.2s" x="384" y="22" text-anchor="end">order parts ↑</text>
+          </svg>
+        </div>
+        <div class="proj-text">
+          <div class="proj-num">02</div>
+          <h3>Predictive Maintenance Forecasting</h3>
+          <p>End-to-end Python pipeline turning 4+ GB of monthly Excel and OCR-extracted PDF data into three-year failure forecasts, delivered through 5+ automated Tableau dashboards.</p>
+          <div class="stack"><span>Python</span><span>Pandas</span><span>Forecasting</span><span>Tableau</span></div>
+        </div>
+      </article>
+
+      <article class="proj reveal d1">
+        <div class="window">
+          <div class="win-bar"><div class="dots"><i></i><i></i><i></i></div><div class="win-title">ocr_align.py</div></div>
+          <svg class="viz" viewBox="0 0 400 160" aria-hidden="true">
+            <g class="page">
+              <rect class="sheet" x="130" y="10" width="140" height="140" rx="4"/>
+              <rect class="ink" x="146" y="24" width="78" height="8" rx="2"/>
+              <rect class="ink2" x="146" y="44" width="108" height="4" rx="2"/><rect class="ink2" x="146" y="53" width="100" height="4" rx="2"/><rect class="ink2" x="146" y="62" width="104" height="4" rx="2"/>
+              <rect class="ink2" x="146" y="86" width="46" height="46" rx="2"/>
+              <rect class="ink2" x="202" y="86" width="52" height="8" rx="1"/><rect class="ink2" x="202" y="99" width="52" height="8" rx="1"/><rect class="ink2" x="202" y="112" width="52" height="8" rx="1"/><rect class="ink2" x="202" y="125" width="52" height="7" rx="1"/>
+              <rect class="box" style="--d:.9s" x="141" y="19" width="88" height="18" rx="2"/>
+              <rect class="box" style="--d:1.05s" x="141" y="39" width="118" height="32" rx="2"/>
+              <rect class="box" style="--d:1.2s" x="141" y="81" width="56" height="56" rx="2"/>
+              <rect class="box" style="--d:1.35s" x="197" y="81" width="62" height="56" rx="2"/>
+            </g>
+            <text class="lbl fade" style="--d:.9s" x="122" y="31" text-anchor="end">title</text>
+            <text class="lbl fade" style="--d:1.05s" x="122" y="58" text-anchor="end">text</text>
+            <text class="lbl fade" style="--d:1.2s" x="122" y="112" text-anchor="end">figure</text>
+            <text class="lbl fade" style="--d:1.35s" x="278" y="112">table</text>
+            <text class="lbl fade" style="--d:.6s" x="278" y="31">0.0° aligned</text>
+          </svg>
+        </div>
+        <div class="proj-text">
+          <div class="proj-num">03</div>
+          <h3>Technical Manual OCR &amp; Auto-Alignment</h3>
+          <p>Object detection and OCR pipeline that finds document elements, extracts text and auto-aligns pages across a 1,000+ page technical manual, making it far easier for engineers to use.</p>
+          <div class="stack"><span>Computer Vision</span><span>Object Detection</span><span>OCR</span></div>
+        </div>
+      </article>
+
+      <article class="proj reveal">
+        <div class="window">
+          <div class="win-bar"><div class="dots"><i></i><i></i><i></i></div><div class="win-title">sleap/backend.py</div></div>
+          <svg class="viz" viewBox="0 0 400 160" aria-hidden="true">
+            <text class="lbl old" x="24" y="30">TensorFlow</text>
+            <text class="lbl" x="92" y="30">→</text>
+            <text class="lbl strong fade" style="--d:.3s" x="108" y="30">PyTorch</text>
+            <path class="draw" pathLength="1" d="M110 92 L142 80 L172 86 L214 90 L256 94 L294 106 L336 100 L364 108"/>
+            <path class="draw" pathLength="1" style="--d:.5s" d="M172 86 L164 120 M214 90 L210 122 M256 94 L250 124 M142 80 L128 70"/>
+            <g class="nodes">
+              <circle cx="110" cy="92" r="4.5" style="--d:.2s"/><circle cx="142" cy="80" r="4.5" style="--d:.3s"/><circle cx="128" cy="70" r="3.5" style="--d:.35s"/>
+              <circle cx="172" cy="86" r="4.5" style="--d:.4s"/><circle cx="214" cy="90" r="4.5" style="--d:.5s"/><circle cx="256" cy="94" r="4.5" style="--d:.6s"/>
+              <circle cx="294" cy="106" r="4.5" style="--d:.7s"/><circle cx="336" cy="100" r="4" style="--d:.8s"/><circle cx="364" cy="108" r="3.5" style="--d:.9s"/>
+              <circle cx="164" cy="120" r="3.5" style="--d:.7s"/><circle cx="210" cy="122" r="3.5" style="--d:.8s"/><circle cx="250" cy="124" r="3.5" style="--d:.9s"/>
+            </g>
+            <text class="lbl fade" style="--d:1.1s" x="376" y="146" text-anchor="end">1,000+ users</text>
+          </svg>
+        </div>
+        <div class="proj-text">
+          <div class="proj-num">04</div>
+          <h3>SLEAP Backend Migration</h3>
+          <p>Migrated the computer vision backend of SLEAP, an open-source pose estimation and tracking tool, from TensorFlow to PyTorch. I also deployed a Google Cloud web app for 300+ conference attendees.</p>
+          <div class="stack"><span>PyTorch</span><span>TensorFlow</span><span>GCP</span></div>
+        </div>
+      </article>
+
+      <article class="proj reveal d1">
+        <div class="window">
+          <div class="win-bar"><div class="dots"><i></i><i></i><i></i></div><div class="win-title">test_reports.db</div></div>
+          <svg class="viz" viewBox="0 0 400 160" aria-hidden="true">
+            <line class="limit" x1="16" y1="52" x2="384" y2="52"/>
+            <text class="lbl" x="20" y="44">timing limit</text>
+            <g class="bars"><rect class="bar" style="--d:0.00s" x="20" y="88" width="14" height="58" rx="2"/><rect class="bar" style="--d:0.05s" x="43" y="82" width="14" height="64" rx="2"/><rect class="bar" style="--d:0.10s" x="66" y="94" width="14" height="52" rx="2"/><rect class="bar" style="--d:0.15s" x="89" y="76" width="14" height="70" rx="2"/><rect class="bar" style="--d:0.20s" x="112" y="85" width="14" height="61" rx="2"/><rect class="bar" style="--d:0.25s" x="135" y="91" width="14" height="55" rx="2"/><rect class="bar" style="--d:0.30s" x="158" y="79" width="14" height="67" rx="2"/><rect class="bar" style="--d:0.35s" x="181" y="87" width="14" height="59" rx="2"/><rect class="bar" style="--d:0.40s" x="204" y="83" width="14" height="63" rx="2"/><rect class="bar" style="--d:0.45s" x="227" y="96" width="14" height="50" rx="2"/><rect class="bar" style="--d:0.50s" x="250" y="74" width="14" height="72" rx="2"/><rect class="bar flag" style="--d:0.55s" x="273" y="38" width="14" height="108" rx="2"/><rect class="bar" style="--d:0.60s" x="296" y="86" width="14" height="60" rx="2"/><rect class="bar" style="--d:0.65s" x="319" y="89" width="14" height="57" rx="2"/><rect class="bar" style="--d:0.70s" x="342" y="80" width="14" height="66" rx="2"/><rect class="bar" style="--d:0.75s" x="365" y="92" width="14" height="54" rx="2"/></g>
+            <text class="lbl strong fade" style="--d:1.1s" x="280" y="28" text-anchor="middle">Δ +38 ms</text>
+          </svg>
+        </div>
+        <div class="proj-text">
+          <div class="proj-num">05</div>
+          <h3>Test Report Analytics Dashboard</h3>
+          <p>SQLite-backed dashboard that parses automated HTML test reports and flags timing discrepancies, helping debuggers resolve unexplained failed test runs.</p>
+          <div class="stack"><span>Python</span><span>SQLite</span><span>Test Automation</span></div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ================= NUMBERS ================= -->
+  <section id="impact">
+    <div class="wrap">
+      <div class="eyebrow reveal">Impact</div>
+      <h2 class="headline reveal d1">The numbers so far.</h2>
+      <div class="bento">
+        <div class="tile dark span-4 span-wide-m reveal">
+          <div class="big"><span data-count="5">0</span>+ TB</div>
+          <div class="cap">of binary flight sensor data processed by a <b>Python ETL pipeline</b> I led, cutting a months-long process to days.</div>
+        </div>
+        <div class="tile span-2 reveal d1">
+          <div class="big"><span data-count="90">0</span>%</div>
+          <div class="cap">shorter test cycles from automated UAV test scripts.</div>
+        </div>
+        <div class="tile span-2 reveal">
+          <div class="big"><span data-count="18">0</span>+</div>
+          <div class="cap">tables in an MSSQL telemetry database used across two programs.</div>
+        </div>
+        <div class="tile span-2 reveal d1">
+          <div class="big"><span data-count="1000">0</span>+</div>
+          <div class="cap">users on SLEAP, whose vision backend I moved to PyTorch.</div>
+        </div>
+        <div class="tile span-2 reveal d2">
+          <div class="big"><span data-count="3">0</span> yr</div>
+          <div class="cap">failure forecasts built from 4+ GB of maintenance data each month.</div>
+        </div>
       </div>
     </div>
   </section>
@@ -601,7 +752,7 @@
       scrollTo({ top: top + span * (i + 0.6) / 4, behavior: REDUCED ? 'auto' : 'smooth' });
     }));
 
-    const titles = ['sensor_042.bin', 'etl_decode.py', 'telemetry.flight_data', 'dashboard'];
+    const titles = ['sensor_042.bin', 'etl_decode.py', 'telemetry.flight_data', 'flight_explorer'];
     let lastStage = -1;
     function renderPipeline(p) {
       const stage = Math.min(3, Math.floor(p * 4));
@@ -647,7 +798,7 @@
       line.style.strokeDashoffset = (len * (1 - ease(v))).toFixed(1);
       line.style.opacity = v > 0 ? 1 : 0;
       area.setAttribute('opacity', (ease(v) * 0.06).toFixed(3));
-      chartLbl.textContent = v <= 0 ? 'waiting for data…' : v < 1 ? 'rendering…' : 'forecast ready ✓';
+      chartLbl.textContent = v <= 0 ? 'waiting for data…' : v < 1 ? 'querying…' : 'query complete ✓';
     }
 
     /* ---------- Scroll loop: everything maps directly to scroll position (no physics) ---------- */
