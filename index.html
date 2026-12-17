@@ -119,6 +119,21 @@
     .run-hint { display: inline-flex; align-items: center; gap: 6px; margin-top: 22px; font-size: 14px; color: var(--ink-3); }
     .run-hint svg { width: 14px; height: 14px; }
     .pipe-label { font-family: var(--mono); font-size: 12px; color: var(--ink-3); margin-bottom: 8px; }
+    .featured2 { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 56px; align-items: center; padding-top: 40px; padding-bottom: 28px; max-width: var(--wide); }
+    .f2-text h3 { font-size: clamp(26px, 3vw, 34px); font-weight: 600; letter-spacing: -0.025em; margin-top: 8px; }
+    .f2-text > p { font-size: 17px; color: var(--ink-2); margin-top: 10px; }
+    .f2-points { list-style: none; margin-top: 16px; display: grid; gap: 8px; }
+    .f2-points li { font-size: 15px; color: var(--ink-2); padding-left: 18px; position: relative; }
+    .f2-points li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--ink-3); }
+    .f2-foot { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; margin-top: 22px; }
+    .gh-link { font-size: 15px; color: var(--ink); border-bottom: 1px solid var(--ink-3); padding-bottom: 1px; }
+    .gh-link::after { content: " ›"; }
+    .gh-link:hover { border-color: var(--ink); }
+    .status { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink-3); font-family: var(--mono); }
+    .status i { width: 7px; height: 7px; border-radius: 50%; background: var(--ink-2); animation: blink 2s infinite; }
+    @keyframes blink { 50% { opacity: .25; } }
+    #stream { display: block; width: 100%; height: 320px; }
+    @media (max-width: 900px) { .featured2 { grid-template-columns: 1fr; gap: 32px; } #stream { height: 280px; } }
     .proj-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; padding-bottom: 120px; }
     .proj .window { box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 12px 32px rgba(0,0,0,.07); }
     .proj-text { padding: 22px 4px 0; }
@@ -342,7 +357,7 @@
   <section id="experience">
     <div class="wrap">
       <div class="eyebrow reveal">Experience</div>
-      <h2 class="headline reveal d1">Where I've worked.</h2>
+      <h2 class="headline reveal d1">Where I've worked:</h2>
       <div class="roles">
 
         <article class="role-card reveal">
@@ -407,14 +422,14 @@
   <section id="projects" class="pipeline">
     <div class="wrap proj-head">
       <div class="eyebrow reveal">Projects</div>
-      <h2 class="headline reveal d1">Things I've built.</h2>
+      <h2 class="headline reveal d1">What I've built:</h2>
     </div>
     <div class="wrap featured reveal">
       <div class="proj-num">01 · Featured</div>
       <h3>End-to-End Flight Data Pipeline</h3>
       <p>As lead data engineer, I built a high-performance Python ETL pipeline that decodes 5+ TB of binary flight sensor data and loads it into an 18+ table MSSQL database. That database powers an application engineers use across two programs. What took months now takes days.</p>
-      <div class="stack"><span>Python</span><span>ETL</span><span>MSSQL</span><span>Schema Design</span></div>
-      <div class="run-hint">Scroll to run it <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m3 6 5 5 5-5"/></svg></div>
+      <div class="stack"><span>Python</span><span>ETL</span><span>MSSQL</span><span>SQLAlchemy</span><span>Schema Design</span></div>
+      <div class="run-hint">Scroll for a visual <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m3 6 5 5 5-5"/></svg></div>
     </div>
     <div class="pipe-track" id="pipeTrack">
       <div class="pipe-sticky">
@@ -467,6 +482,30 @@
       </div>
     </div>
     <p class="pipe-note">Simulated data, for illustration only.</p>
+
+    <div class="wrap featured2">
+      <div class="f2-text reveal">
+        <div class="proj-num">02 · Featured</div>
+        <h3>FluidTrade</h3>
+        <p>A real-time and historical US equities market data platform. It streams Alpaca trades and quotes through Redpanda (Kafka), validates every message, sends bad ones to a dead-letter queue, and builds 1-minute bars for TimescaleDB, Redis and a FastAPI gateway.</p>
+        <ul class="f2-points">
+          <li>Idempotent producer: no duplicated or reordered messages</li>
+          <li>Reconnects with exponential backoff and jitter</li>
+          <li>Prices kept as exact decimals, timestamps to the nanosecond</li>
+          <li>41 unit tests, strict mypy and CI security scans</li>
+        </ul>
+        <div class="stack"><span>Python</span><span>Redpanda / Kafka</span><span>TimescaleDB</span><span>Redis</span><span>FastAPI</span><span>Docker</span></div>
+        <div class="f2-foot">
+          <a class="gh-link" href="https://github.com/ramizhajj1/FluidTrade" target="_blank" rel="noopener">View on GitHub</a>
+          <span class="status"><i></i>In progress · ingestion complete</span>
+        </div>
+      </div>
+      <div class="window f2-win reveal d1" aria-hidden="true">
+        <div class="win-bar"><div class="dots"><i></i><i></i><i></i></div><div class="win-title">fluidtrade · live stream</div></div>
+        <canvas id="stream"></canvas>
+      </div>
+    </div>
+    <p class="pipe-note">Simulated stream, for illustration only.</p>
     <div class="wrap proj-grid">
 
       <article class="proj reveal">
@@ -484,7 +523,7 @@
           </svg>
         </div>
         <div class="proj-text">
-          <div class="proj-num">02</div>
+          <div class="proj-num">03</div>
           <h3>Predictive Maintenance Forecasting</h3>
           <p>End-to-end Python pipeline turning 4+ GB of monthly Excel and OCR-extracted PDF data into three-year failure forecasts, delivered through 5+ automated Tableau dashboards.</p>
           <div class="stack"><span>Python</span><span>Pandas</span><span>Forecasting</span><span>Tableau</span></div>
@@ -514,7 +553,7 @@
           </svg>
         </div>
         <div class="proj-text">
-          <div class="proj-num">03</div>
+          <div class="proj-num">04</div>
           <h3>Technical Manual OCR &amp; Auto-Alignment</h3>
           <p>Object detection and OCR pipeline that finds document elements, extracts text and auto-aligns pages across a 1,000+ page technical manual, making it far easier for engineers to use.</p>
           <div class="stack"><span>Computer Vision</span><span>Object Detection</span><span>OCR</span></div>
@@ -540,7 +579,7 @@
           </svg>
         </div>
         <div class="proj-text">
-          <div class="proj-num">04</div>
+          <div class="proj-num">05</div>
           <h3>SLEAP Backend Migration</h3>
           <p>Migrated the computer vision backend of SLEAP, an open-source pose estimation and tracking tool, from TensorFlow to PyTorch. I also deployed a Google Cloud web app for 300+ conference attendees.</p>
           <div class="stack"><span>PyTorch</span><span>TensorFlow</span><span>GCP</span></div>
@@ -558,7 +597,7 @@
           </svg>
         </div>
         <div class="proj-text">
-          <div class="proj-num">05</div>
+          <div class="proj-num">06</div>
           <h3>Test Report Analytics Dashboard</h3>
           <p>SQLite-backed dashboard that parses automated HTML test reports and flags timing discrepancies, helping debuggers resolve unexplained failed test runs.</p>
           <div class="stack"><span>Python</span><span>SQLite</span><span>Test Automation</span></div>
@@ -606,7 +645,7 @@
       <div class="skills-grid">
         <div class="sk reveal"><h4>Languages</h4><ul><li>Python</li><li>SQL</li><li>Java</li></ul></div>
         <div class="sk reveal d1"><h4>Data &amp; ML</h4><ul><li>Pandas</li><li>scikit-learn</li><li>PyTorch</li><li>TensorFlow</li></ul></div>
-        <div class="sk reveal d2"><h4>Tools &amp; Platforms</h4><ul><li>MSSQL</li><li>Tableau</li><li>Git</li><li>Google Cloud</li></ul></div>
+        <div class="sk reveal d2"><h4>Tools &amp; Platforms</h4><ul><li>MSSQL</li><li>SQLAlchemy</li><li>Tableau</li><li>Git</li><li>Google Cloud</li></ul></div>
       </div>
     </div>
   </section>
@@ -800,6 +839,123 @@
       area.setAttribute('opacity', (ease(v) * 0.06).toFixed(3));
       chartLbl.textContent = v <= 0 ? 'waiting for data…' : v < 1 ? 'querying…' : 'query complete ✓';
     }
+
+    /* ---------- FluidTrade live stream (runs only while visible) ---------- */
+    (() => {
+      const cv = document.getElementById('stream'), ctx = cv.getContext('2d');
+      const INK = '#2c2d30', MID = '#9fa1a7', LINE = '#d3d4d8', SOFT = '#7a7c82';
+      let W = 0, H = 0, visible = false, last = 0, raf = 0;
+      const lanes = [{ name: 'trades.raw' }, { name: 'quotes.raw' }, { name: 'ingest.dlq' }];
+      let parts = [], spawnT = 0, msgs = 0, dlq = 0;
+      let price = 189.40, candles = [], candleT = 0;
+      const CANDLE_SECS = 2.2, MAXC = 22;
+      const newCandle = () => ({ o: price, h: price, l: price, c: price });
+      for (let i = 0; i < 14; i++) {           // seed some history
+        const c = newCandle();
+        for (let k = 0; k < 8; k++) { price += (Math.random() - 0.5) * 0.18; c.h = Math.max(c.h, price); c.l = Math.min(c.l, price); }
+        c.c = price; candles.push(c);
+      }
+      candles.push(newCandle());
+      const size = () => {
+        const r = cv.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
+        W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      };
+      const geo = () => {
+        const srcX = 46, x0 = 128, x1 = W - 22, top = 26, gap = 36;
+        return { srcX, srcY: top + gap, x0, x1, ly: i => top + i * gap, chartTop: top + gap * 2 + 46, chartBot: H - 26 };
+      };
+      function spawn() {
+        const r = Math.random();
+        const lane = r < 0.05 ? 2 : r < 0.55 ? 0 : 1;
+        parts.push({ lane, t: 0, v: 0.55 + Math.random() * 0.35 });
+      }
+      function step(dt) {
+        spawnT += dt;
+        while (spawnT > 0.09) { spawnT -= 0.09; spawn(); }
+        for (const p of parts) p.t += p.v * dt;
+        for (const p of parts) if (p.t >= 1 && !p.done) {
+          p.done = true; msgs++;
+          if (p.lane === 2) dlq++;
+          if (p.lane === 0) {                 // trades update the current bar
+            price += (Math.random() - 0.5) * 0.11;
+            const c = candles[candles.length - 1];
+            c.h = Math.max(c.h, price); c.l = Math.min(c.l, price); c.c = price;
+          }
+        }
+        parts = parts.filter(p => !p.done);
+        candleT += dt;
+        if (candleT > CANDLE_SECS) { candleT = 0; candles.push(newCandle()); if (candles.length > MAXC) candles.shift(); }
+      }
+      function draw() {
+        const g = geo();
+        ctx.clearRect(0, 0, W, H);
+        ctx.font = '10px "SF Mono", "JetBrains Mono", ui-monospace, monospace';
+        // source
+        ctx.fillStyle = INK; ctx.beginPath(); ctx.arc(g.srcX, g.srcY, 5, 0, 7); ctx.fill();
+        ctx.fillStyle = SOFT; ctx.textAlign = 'center'; ctx.fillText('alpaca ws', g.srcX, g.srcY + 22);
+        // lanes
+        ctx.textAlign = 'left';
+        lanes.forEach((l, i) => {
+          const y = g.ly(i);
+          ctx.strokeStyle = LINE; ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.moveTo(g.srcX + 8, g.srcY); ctx.bezierCurveTo(g.x0 - 40, g.srcY, g.x0 - 40, y, g.x0, y); ctx.lineTo(g.x1, y); ctx.stroke();
+          ctx.fillStyle = SOFT; ctx.fillText(l.name, g.x0, y - 7);
+        });
+        ctx.textAlign = 'right'; ctx.fillStyle = SOFT;
+        ctx.fillText(`${msgs.toLocaleString()} msgs · ${dlq} dlq`, g.x1, g.ly(0) - 7);
+        // particles
+        for (const p of parts) {
+          const y1 = g.ly(p.lane), t = p.t;
+          let x, y;
+          const split = 0.22;
+          if (t < split) {                     // curve from source to lane
+            const u = t / split, a = g.srcX + 8, b = g.x0;
+            const mt = 1 - u;
+            x = mt*mt*mt*a + 3*mt*mt*u*(b-40) + 3*mt*u*u*(b-40) + u*u*u*b;
+            y = mt*mt*mt*g.srcY + 3*mt*mt*u*g.srcY + 3*mt*u*u*y1 + u*u*u*y1;
+          } else { x = g.x0 + (g.x1 - g.x0) * (t - split) / (1 - split); y = y1; }
+          ctx.beginPath(); ctx.arc(x, y, 3, 0, 7);
+          if (p.lane === 2) { ctx.strokeStyle = INK; ctx.lineWidth = 1.2; ctx.stroke(); }
+          else { ctx.fillStyle = p.lane === 0 ? INK : MID; ctx.fill(); }
+        }
+        // candles
+        const top = g.chartTop, bot = g.chartBot, left = 18, right = W - 70;
+        ctx.strokeStyle = LINE; ctx.beginPath(); ctx.moveTo(left, top - 18); ctx.lineTo(W - 18, top - 18); ctx.stroke();
+        ctx.textAlign = 'left'; ctx.fillStyle = SOFT; ctx.fillText('AAPL · 1-min bars', left, top - 4);
+        let lo = Infinity, hi = -Infinity;
+        candles.forEach(c => { lo = Math.min(lo, c.l); hi = Math.max(hi, c.h); });
+        const pad = (hi - lo) * 0.1 + 0.02; lo -= pad; hi += pad;
+        const py = v => bot - (v - lo) / (hi - lo) * (bot - top - 8);
+        const cw = (right - left) / MAXC;
+        candles.forEach((c, i) => {
+          const x = left + i * cw + cw / 2, bw = Math.max(3, cw * 0.55);
+          ctx.strokeStyle = INK; ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.moveTo(x, py(c.h)); ctx.lineTo(x, py(c.l)); ctx.stroke();
+          const yo = py(c.o), yc = py(c.c), yT = Math.min(yo, yc), hgt = Math.max(1.5, Math.abs(yo - yc));
+          if (c.c >= c.o) { ctx.fillStyle = '#eeeff1'; ctx.fillRect(x - bw/2, yT, bw, hgt); ctx.strokeRect(x - bw/2 + .5, yT + .5, bw - 1, hgt - 1); }
+          else { ctx.fillStyle = INK; ctx.fillRect(x - bw/2, yT, bw, hgt); }
+        });
+        // last price tag
+        const lp = py(price);
+        ctx.strokeStyle = MID; ctx.setLineDash([3, 3]); ctx.beginPath(); ctx.moveTo(left, lp); ctx.lineTo(right + 6, lp); ctx.stroke(); ctx.setLineDash([]);
+        ctx.fillStyle = INK; ctx.beginPath(); ctx.roundRect(right + 8, lp - 9, 52, 18, 9); ctx.fill();
+        ctx.fillStyle = '#eeeff1'; ctx.textAlign = 'center'; ctx.fillText(price.toFixed(2), right + 34, lp + 3.5);
+      }
+      function loop(now) {
+        const dt = Math.min((now - last) / 1000, 0.05); last = now;
+        step(dt); draw();
+        if (visible) raf = requestAnimationFrame(loop);
+      }
+      size();
+      if (REDUCED) { for (let i = 0; i < 120; i++) step(1 / 30); draw(); addEventListener('resize', () => { size(); draw(); }); return; }
+      for (let i = 0; i < 60; i++) step(1 / 30);  // start mid-stream
+      draw();
+      new IntersectionObserver(es => es.forEach(e => {
+        visible = e.isIntersecting;
+        if (visible) { cancelAnimationFrame(raf); last = performance.now(); raf = requestAnimationFrame(loop); }
+      })).observe(cv);
+      addEventListener('resize', () => { size(); draw(); });
+    })();
 
     /* ---------- Scroll loop: everything maps directly to scroll position (no physics) ---------- */
     const heroInner = document.getElementById('heroInner'), cue = document.getElementById('scrollCue');
