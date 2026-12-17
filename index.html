@@ -136,6 +136,10 @@
     .featured2 { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 56px; align-items: center; padding-top: 40px; padding-bottom: 28px; max-width: var(--wide); }
     .f2-text h3 { font-size: clamp(26px, 3vw, 34px); font-weight: 600; letter-spacing: -0.025em; margin-top: 8px; }
     .f2-text > p { font-size: 17px; color: var(--ink-2); margin-top: 10px; }
+    .f2-why { margin-top: 18px; display: grid; gap: 14px; }
+    .f2-why div { border-left: 2px solid var(--line); padding-left: 14px; }
+    .f2-why dt { font-size: 12px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
+    .f2-why dd { font-size: 15px; color: var(--ink-2); margin-top: 3px; line-height: 1.5; }
     .f2-points { list-style: none; margin-top: 16px; display: grid; gap: 8px; }
     .f2-points li { font-size: 15px; color: var(--ink-2); padding-left: 18px; position: relative; }
     .f2-points li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--ink-3); }
@@ -512,13 +516,12 @@
       <div class="f2-text reveal">
         <div class="proj-num">02 · Featured</div>
         <h3>FluidTrade</h3>
-        <p>A real-time and historical US equities market data platform. It streams Alpaca trades and quotes through Redpanda (Kafka), validates every message, sends bad ones to a dead-letter queue, and builds 1-minute bars for TimescaleDB, Redis and a FastAPI gateway.</p>
-        <ul class="f2-points">
-          <li>Idempotent producer: no duplicated or reordered messages</li>
-          <li>Reconnects with exponential backoff and jitter</li>
-          <li>Prices kept as exact decimals, timestamps to the nanosecond</li>
-          <li>41 unit tests, strict mypy and CI security scans</li>
-        </ul>
+        <p>A real-time and historical US stock market data platform. It's the infrastructure underneath trading tools, not a trading bot.</p>
+        <dl class="f2-why">
+          <div><dt>Why it exists</dt><dd>Live market feeds are messy: connections drop, messages repeat, trades get corrected or arrive late. FluidTrade handles all of that once, so nothing downstream has to.</dd></div>
+          <div><dt>What it provides</dt><dd>Validated trades and quotes streamed through Redpanda, 1-minute bars in TimescaleDB, the latest quote per symbol in Redis, and one FastAPI endpoint to query it all.</dd></div>
+          <div><dt>What it helps with</dt><dd>Building dashboards, backtesting strategies on clean history, and research without look-ahead bias: data you can trust to be complete, ordered and exact.</dd></div>
+        </dl>
         <div class="stack"><span>Python</span><span>Redpanda / Kafka</span><span>TimescaleDB</span><span>Redis</span><span>FastAPI</span><span>Docker</span></div>
         <div class="f2-foot">
           <a class="gh-link" href="https://github.com/ramizhajj1/FluidTrade" target="_blank" rel="noopener">View on GitHub</a>
