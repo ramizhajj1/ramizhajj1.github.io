@@ -266,6 +266,10 @@
     .role-card li { font-size: 16px; color: var(--ink-2); padding-left: 20px; position: relative; }
     .role-card li::before { content: ""; position: absolute; left: 2px; top: .7em; width: 6px; height: 6px; border-radius: 50%; background: var(--line); }
     .role-card li b { color: var(--ink); font-weight: 500; }
+    .role-card .role-sum { font-size: 17px; line-height: 1.6; color: var(--ink-2); max-width: 640px; }
+    .resume-note { margin-top: 28px; text-align: center; font-size: 15px; color: var(--ink-3); }
+    .resume-note a { color: var(--ink); border-bottom: 1px solid var(--line); }
+    .resume-note a:hover { border-color: var(--ink); }
     .stack { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
     .stack span { font-size: 12px; color: var(--ink-2); background: #eeeff1; border-radius: 980px; padding: 5px 12px; }
 
@@ -411,13 +415,7 @@
           </div>
           <div>
             <h3>Associate Software Engineer</h3>
-            <ul>
-              <li>Lead data engineer on a <b>Python ETL pipeline</b> processing 5+ TB of binary flight sensor data for a major aerospace program, cutting a months-long process to days.</li>
-              <li>Architected an <b>MSSQL database</b> with 18+ tables and millions of rows of per-second telemetry, powering an application used across two programs.</li>
-              <li>Built an end-to-end pipeline turning 4+ GB of monthly Excel and OCR-extracted PDF data into <b>three-year failure forecasts</b> that guide aircraft maintenance.</li>
-              <li>Delivered forecasts through <b>5+ automated Tableau dashboards</b>, helping customers order parts ahead of need.</li>
-              <li>Contributed to an <b>object detection and OCR pipeline</b> that extracts text and auto-aligns pages across a 1,000+ page technical manual.</li>
-            </ul>
+            <p class="role-sum">I&rsquo;m the lead data engineer on a major aerospace program, building the Python pipelines and SQL database behind terabytes of flight sensor data, plus forecasting dashboards that help plan aircraft maintenance.</p>
             <div class="stack"><span>Python</span><span>MSSQL</span><span>Tableau</span><span>OCR</span><span>Computer Vision</span></div>
           </div>
         </article>
@@ -430,11 +428,7 @@
           </div>
           <div>
             <h3>Software Engineering Intern</h3>
-            <ul>
-              <li>Automated <b>20+ test cases</b> in Python, verifying 60+ requirements for unmanned aerial vehicle software and cutting test cycle length by <b>90%</b>.</li>
-              <li>Wrote <b>GoogleTest</b> unit tests to verify software changes and requirement updates, covering edge cases.</li>
-              <li>Built a <b>SQLite-backed dashboard</b> that parsed HTML test reports and flagged timing discrepancies to speed up debugging.</li>
-            </ul>
+            <p class="role-sum">I automated testing for unmanned aerial vehicle software with Python and GoogleTest, and built a small dashboard that made timing problems in test reports easy to spot.</p>
             <div class="stack"><span>Python</span><span>GoogleTest</span><span>SQLite</span></div>
           </div>
         </article>
@@ -447,16 +441,13 @@
           </div>
           <div>
             <h3>Research Intern</h3>
-            <ul>
-              <li>Migrated the computer vision backend of <b>SLEAP</b>, a pose estimation and tracking app with 1,000+ users, from TensorFlow to <b>PyTorch</b>.</li>
-              <li>Deployed a <b>Google Cloud Platform</b> web app that let 300+ CoSyNe conference attendees use SLEAP with no local install.</li>
-              <li>Designed and added interactive front-end components to the SLEAP application.</li>
-            </ul>
+            <p class="role-sum">I worked on SLEAP, an open-source pose-tracking tool, moving its computer vision backend from TensorFlow to PyTorch and putting it online on Google Cloud for a conference.</p>
             <div class="stack"><span>PyTorch</span><span>TensorFlow</span><span>GCP</span></div>
           </div>
         </article>
 
       </div>
+      <p class="resume-note reveal">Want the full details? <a href="mailto:ramiz.hajj@gmail.com?subject=Resume%20request">Contact me</a> for my full resume.</p>
     </div>
   </section>
 
