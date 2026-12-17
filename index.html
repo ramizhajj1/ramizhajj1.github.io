@@ -527,11 +527,11 @@
     <div class="wrap featured featured-b reveal">
       <div class="proj-num">02 · Featured</div>
       <h3>FluidTrade</h3>
-      <p>A real-time and historical US stock market data platform: the infrastructure underneath trading tools, not a trading bot. Live market feeds are messy (dropped connections, duplicates, corrections, late trades), so FluidTrade cleans it all up once and serves trustworthy data for dashboards, backtesting and research.</p>
-      <div class="stack"><span>Python</span><span>Redpanda / Kafka</span><span>TimescaleDB</span><span>Redis</span><span>FastAPI</span><span>Docker</span></div>
+      <p>A small, real-time US stock market data pipeline: infrastructure, not a trading bot. It streams live trades from Alpaca through Redpanda into TimescaleDB, rolls them up into 1-minute bars, and serves them through a FastAPI API, so dashboards and research tools can build on clean, ordered market data instead of a raw websocket feed.</p>
+      <div class="stack"><span>Python</span><span>Redpanda / Kafka</span><span>TimescaleDB</span><span>FastAPI</span><span>pydantic</span><span>Docker</span></div>
       <div class="f2-foot">
         <a class="gh-link" href="https://github.com/ramizhajj1/FluidTrade" target="_blank" rel="noopener">View on GitHub</a>
-        <span class="status"><i></i>In progress · ingestion complete</span>
+        <span class="status"><i></i>In progress · ingestion built</span>
       </div>
       <div class="run-hint">Scroll for a visual <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m3 6 5 5 5-5"/></svg></div>
     </div>
@@ -544,22 +544,22 @@
             <li class="step on">
               <div class="bar"><i></i></div>
               <h3><small>01</small>Ingest</h3>
-              <p>A resilient websocket client streams Alpaca trades and quotes, validates every message, and reconnects with exponential backoff when the feed drops.</p>
+              <p>A websocket client streams Alpaca trades (live IEX, a 24/7 test feed, or a recorded replay), validates every message with pydantic, and reconnects with backoff and jitter when the feed drops.</p>
             </li>
             <li class="step">
               <div class="bar"><i></i></div>
               <h3><small>02</small>Stream</h3>
-              <p>An idempotent producer publishes to Redpanda topics keyed by symbol, so per-symbol order holds. Bad messages land in a dead-letter queue instead of crashing anything.</p>
+              <p>An idempotent producer publishes trades to Redpanda keyed by symbol, so each symbol stays in order. Invalid messages go to a dead-letter topic with the reason, instead of crashing the service.</p>
             </li>
             <li class="step">
               <div class="bar"><i></i></div>
-              <h3><small>03</small>Aggregate<span class="next-tag">next</span></h3>
-              <p>A stream processor dedupes trades, applies corrections and late arrivals, and builds 1-minute OHLCV bars in TimescaleDB.</p>
+              <h3><small>03</small>Store<span class="next-tag">next</span></h3>
+              <p>A bar-writer consumer inserts trades into a TimescaleDB hypertable, and a continuous aggregate rolls them up into 1-minute OHLCV bars.</p>
             </li>
             <li class="step">
               <div class="bar"><i></i></div>
               <h3><small>04</small>Serve<span class="next-tag">next</span></h3>
-              <p>A FastAPI gateway serves bars and the latest quote from Redis, behind API keys and rate limits.</p>
+              <p>A small FastAPI service serves the bars, the latest trade per symbol, and a health check.</p>
             </li>
           </ol>
           </div>
@@ -879,11 +879,11 @@
       const titleEl = document.getElementById('ftTitle');
       const INK = '#2c2d30', MID = '#9fa1a7', LINE = '#d3d4d8', SOFT = '#7a7c82', BG = '#eeeff1';
       const MONO = '"SF Mono", "JetBrains Mono", ui-monospace, Menlo, monospace';
-      const TITLES = ['ingest-prices · alpaca ws', 'redpanda · topics', 'stream-processor · bars_1m', 'fastapi · gateway'];
+      const TITLES = ['ingest-prices · alpaca ws', 'redpanda · trades.raw', 'bar-writer · timescaledb', 'fastapi · read api'];
       let W = 0, H = 0, visible = false, last = 0, raf = 0, mode = 0, clock = 0;
       const wt = [1, 0, 0, 0];                                 // eased opacity of each view
       // shared market state
-      let price = 189.40, tradeId = 48211, msgs = 0, dlq = 0, dupes = 0;
+      let price = 189.40, tradeId = 48211, msgs = 0, dlq = 0, pending = 0;
       let candles = [], candleT = 0;
       const CANDLE_SECS = 2.2, MAXC = 20;
       const newCandle = () => ({ o: price, h: price, l: price, c: price, n: 0 });
@@ -913,19 +913,16 @@
         price += (Math.random() - 0.5) * 0.11;
         const c = candles[candles.length - 1];
         c.h = Math.max(c.h, price); c.l = Math.min(c.l, price); c.c = price; c.n++;
-        tradeId++;
+        tradeId++; pending++;
       }
       function addLog() {
         const r = Math.random();
         if (r < 0.1) {
           log.push({ t: ts(), raw: '{"T":"t","S":"AAPL","s":100,"t":"…"}', ok: false, note: 'dlq · missing price' });
           dlq++;
-        } else if (r < 0.55) {
+        } else {
           trade();
           log.push({ t: ts(), raw: `{"T":"t","S":"AAPL","p":${price.toFixed(2)},"s":${(1 + Math.floor(Math.random() * 4)) * 100},"i":${tradeId}}`, ok: true, note: 'trades.raw' });
-        } else {
-          const bid = price - 0.01, ask = price + 0.01;
-          log.push({ t: ts(), raw: `{"T":"q","S":"AAPL","bp":${bid.toFixed(2)},"ap":${ask.toFixed(2)}}`, ok: true, note: 'quotes.raw' });
         }
         msgs++;
         if (log.length > 40) log.shift();
@@ -933,12 +930,12 @@
       function buildApi() {
         const last3 = candles.slice(-4, -1);
         const t0 = new Date(); t0.setSeconds(0, 0);
-        const lines = ['$ curl -H "X-API-Key: ••••" \\', '    "/bars?symbol=AAPL&limit=3"', '', 'HTTP/1.1 200 OK · 4 ms', '['];
+        const lines = ['$ curl "/bars?symbol=AAPL&limit=3"', '', 'HTTP/1.1 200 OK', '['];
         last3.forEach((c, i) => {
           const t = new Date(t0.getTime() - (3 - i) * 60000).toTimeString().slice(0, 5);
           lines.push(`  {"t":"${t}","o":${c.o.toFixed(2)},"h":${c.h.toFixed(2)},"l":${c.l.toFixed(2)},"c":${c.c.toFixed(2)}}${i < 2 ? ',' : ''}`);
         });
-        lines.push(']', '', '$ curl "/quotes/latest?symbol=AAPL"', `{"bid":${(price - 0.01).toFixed(2)},"ask":${(price + 0.01).toFixed(2)},"source":"redis"}`);
+        lines.push(']', '', '$ curl "/trades/latest?symbol=AAPL"', `{"symbol":"AAPL","price":"${price.toFixed(2)}","size":100}`, '', '$ curl "/health"', '{"status":"ok"}');
         apiText = lines; apiStart = clock;
       }
 
@@ -960,13 +957,13 @@
         while (spawnT > 0.09) {
           spawnT -= 0.09;
           const r = Math.random();
-          parts.push({ lane: r < 0.05 ? 2 : r < 0.55 ? 0 : 1, t: 0, v: 0.55 + Math.random() * 0.35 });
+          parts.push({ lane: r < 0.07 ? 1 : 0, t: 0, v: 0.55 + Math.random() * 0.35 });
         }
         for (const p of parts) { p.t += p.v * dt; if (p.t >= 1) p.done = true; }
         parts = parts.filter(p => !p.done);
-        // aggregation: trades keep the bars moving; show dedupe / late-trade events
+        // storage: trades keep the bars moving; the bar-writer inserts them in batches
         if (Math.random() < dt * 6) trade();
-        if (Math.random() < dt * 0.5) { const late = Math.random() < 0.5; if (!late) dupes++; events.push({ txt: late ? 'late trade → bar re-emitted' : `duplicate #${tradeId - 3} dropped`, t: clock }); }
+        if (Math.random() < dt * 0.7 && pending > 0) { events.push({ txt: `bar-writer · inserted ${pending} trades`, t: clock }); pending = 0; }
         events = events.filter(e => clock - e.t < 2.6);
         candleT += dt;
         if (candleT > CANDLE_SECS) { candleT = 0; candles.push(newCandle()); if (candles.length > MAXC) candles.shift(); }
@@ -1004,13 +1001,13 @@
       function drawLanes(a) {
         ctx.globalAlpha = a;
         ctx.font = `10px ${MONO}`;
-        const gap = 44, top = H / 2 - gap, srcX = 50, srcY = H / 2, x0 = 140, x1 = W - 22;
+        const gap = 64, top = H / 2 - gap / 2, srcX = 50, srcY = H / 2, x0 = 140, x1 = W - 22;
         const ly = i => top + i * gap;
         ctx.fillStyle = INK; ctx.beginPath(); ctx.arc(srcX, srcY, 5, 0, 7); ctx.fill();
         ctx.fillStyle = SOFT; ctx.textAlign = 'center'; ctx.fillText('producer', srcX, srcY + 22);
         ctx.fillText('idempotent', srcX, srcY + 35);
         ctx.textAlign = 'left';
-        ['trades.raw · 6 partitions', 'quotes.raw · 6 partitions', 'ingest.dlq'].forEach((name, i) => {
+        (W < 520 ? ['trades.raw', 'ingest.dlq · invalid'] : ['trades.raw · validated trades', 'ingest.dlq · failed validation + reason']).forEach((name, i) => {
           const y = ly(i);
           ctx.strokeStyle = LINE; ctx.lineWidth = 1;
           ctx.beginPath(); ctx.moveTo(srcX + 8, srcY); ctx.bezierCurveTo(x0 - 44, srcY, x0 - 44, y, x0, y); ctx.lineTo(x1, y); ctx.stroke();
@@ -1027,8 +1024,8 @@
             y = m*m*m*srcY + 3*m*m*u*srcY + 3*m*u*u*y1 + u*u*u*y1;
           } else { x = x0 + (x1 - x0) * (t - split) / (1 - split); y = y1; }
           ctx.beginPath(); ctx.arc(x, y, 3, 0, 7);
-          if (p.lane === 2) { ctx.strokeStyle = INK; ctx.lineWidth = 1.2; ctx.stroke(); }
-          else { ctx.fillStyle = p.lane === 0 ? INK : MID; ctx.fill(); }
+          if (p.lane === 1) { ctx.strokeStyle = INK; ctx.lineWidth = 1.2; ctx.stroke(); }
+          else { ctx.fillStyle = INK; ctx.fill(); }
         }
       }
       function drawBars(a) {
@@ -1036,7 +1033,7 @@
         ctx.font = `10px ${MONO}`;
         const top = 72, bot = H - 26, left = 16, right = W - 76;
         ctx.textAlign = 'left'; ctx.fillStyle = SOFT;
-        ctx.fillText('AAPL · 1-min OHLCV · upsert on (symbol, bucket)', left, 22);
+        ctx.fillText(W < 520 ? 'trades → bars_1m · AAPL' : 'trades hypertable → bars_1m continuous aggregate · AAPL', left, 22);
         events.slice(-2).forEach((e, i) => {
           ctx.globalAlpha = a * Math.max(0, Math.min(1, (2.6 - (clock - e.t)) / 0.6));
           ctx.fillStyle = INK; ctx.fillText('• ' + e.txt, left, 40 + i * 14);
@@ -1070,25 +1067,24 @@
       function drawApi(a) {
         ctx.globalAlpha = a;
         ctx.font = `11px ${MONO}`; ctx.textAlign = 'left';
-        const chars = Math.floor((clock - apiStart) * 90);
+        const chars = Math.floor((clock - apiStart) * 90), lh = W < 520 ? 17 : 19;
         let used = 0;
         apiText.forEach((line, i) => {
           if (used >= chars) return;
           const show = line.slice(0, Math.max(0, chars - used));
           used += line.length + 1;
-          const isCmd = line.startsWith('$') || line.startsWith('    "');
+          const isCmd = line.startsWith('$');
           const isMeta = line.startsWith('HTTP');
           ctx.fillStyle = isCmd ? INK : isMeta ? SOFT : '#4a4b4f';
           let txt = show;
           while (txt.length > 4 && ctx.measureText(txt).width > W - 32) txt = txt.slice(0, -2);
-          ctx.fillText(txt, 16, 26 + i * 19);
+          ctx.fillText(txt, 16, 26 + i * lh);
         });
         if (Math.floor(clock * 2) % 2 === 0) {
           const doneAll = chars > apiText.reduce((s2, l) => s2 + l.length + 1, 0);
-          if (doneAll) { ctx.fillStyle = INK; ctx.fillRect(16, 26 + apiText.length * 19 - 10, 7, 13); }
+          if (doneAll) { ctx.fillStyle = INK; ctx.fillRect(16, 26 + apiText.length * lh - 10, 7, 13); }
         }
-        ctx.textAlign = 'right'; ctx.fillStyle = SOFT;
-        ctx.fillText('api key · rate limited', W - 16, 26);
+        if (W >= 520) { ctx.textAlign = 'right'; ctx.fillStyle = SOFT; ctx.fillText('read-only · json', W - 16, 26); }
       }
 
       function draw() {
