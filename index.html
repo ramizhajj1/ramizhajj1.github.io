@@ -69,15 +69,13 @@
       min-height: 100vh; display: flex; align-items: center;
       padding-top: 64px; position: relative; overflow: hidden;
     }
-    .hero::before {
-      content: ""; position: absolute; inset: 0;
-      background-image:
-        linear-gradient(var(--gray-100) 1px, transparent 1px),
-        linear-gradient(90deg, var(--gray-100) 1px, transparent 1px);
-      background-size: 56px 56px;
-      mask-image: radial-gradient(ellipse at 70% 40%, black 10%, transparent 70%);
-      -webkit-mask-image: radial-gradient(ellipse at 70% 40%, black 10%, transparent 70%);
-      z-index: -1;
+    #field { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+    .hero > .container { position: relative; z-index: 1; }
+    .ch, .word { display: inline-block; will-change: transform; }
+    .word { white-space: pre; }
+    #progress {
+      position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 60;
+      background: var(--black); transform: scaleX(0); transform-origin: 0 50%; pointer-events: none;
     }
     .eyebrow {
       font-family: var(--mono); font-size: 13px; color: var(--gray-500);
@@ -95,7 +93,8 @@
     .btn {
       display: inline-flex; align-items: center; gap: 10px;
       padding: 14px 24px; font-size: 15px; font-weight: 600;
-      border: 1.5px solid var(--black); border-radius: 999px; transition: all .2s;
+      border: 1.5px solid var(--black); border-radius: 999px;
+      transition: background .2s, color .2s, border-color .2s; will-change: transform;
     }
     .btn svg { width: 18px; height: 18px; }
     .btn-primary { background: var(--black); color: var(--white); }
@@ -146,6 +145,7 @@
     .tag {
       font-family: var(--mono); font-size: 12px; padding: 5px 12px;
       border: 1px solid var(--gray-200); border-radius: 999px; background: var(--white); color: var(--gray-600);
+      transform-origin: 50% -8px;
     }
     .badge {
       display: inline-block; font-family: var(--mono); font-size: 11px; font-weight: 500;
@@ -173,7 +173,8 @@
     .skill-list { display: flex; flex-wrap: wrap; gap: 8px; }
     .skill {
       font-size: 14px; font-weight: 500; padding: 8px 16px; border: 1px solid var(--gray-200);
-      border-radius: 999px; transition: all .2s; cursor: default;
+      border-radius: 999px; transition: background .2s, color .2s, border-color .2s; cursor: default;
+      transform-origin: 50% -8px;
     }
     .skill:hover { background: var(--black); color: var(--white); border-color: var(--black); }
 
@@ -229,6 +230,7 @@
   </style>
 </head>
 <body>
+  <div id="progress"></div>
 
   <nav id="nav">
     <div class="container nav-inner">
@@ -246,9 +248,10 @@
 
   <!-- Hero -->
   <header class="hero" id="top">
+    <canvas id="field" aria-hidden="true"></canvas>
     <div class="container">
       <div class="eyebrow"><span class="dot"></span>San Diego, CA &nbsp;·&nbsp; Software &amp; Data Engineer</div>
-      <h1>Ramiz<br /><span class="outline">Hajj.</span></h1>
+      <h1 aria-label="Ramiz Hajj">Ramiz<br /><span class="outline">Hajj.</span></h1>
       <p class="lead">I build data pipelines, databases and analytics that turn terabytes of raw aerospace sensor data into tools engineers can use.</p>
       <div class="btns">
         <a class="btn btn-primary" href="https://github.com/ramizhajj1" target="_blank" rel="noopener">
@@ -392,7 +395,7 @@
 
   <!-- Contact -->
   <section id="contact" class="contact">
-    <div class="container reveal">
+    <div class="container"><div class="reveal">
       <span class="section-num">05 — Contact</span>
       <h2>Let's work together.</h2>
       <p>I'm always open to conversations about data engineering, software and new opportunities.</p>
@@ -404,7 +407,7 @@
         <a class="btn btn-ghost" href="https://www.linkedin.com/in/ramizhajj/" target="_blank" rel="noopener">LinkedIn</a>
         <a class="btn btn-ghost" href="https://github.com/ramizhajj1" target="_blank" rel="noopener">GitHub</a>
       </div>
-    </div>
+    </div></div>
   </section>
 
   <footer>
@@ -458,6 +461,238 @@
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
     sections.forEach(s => spy.observe(s));
+
+    /* =====================================================================
+       Scroll physics
+       One requestAnimationFrame loop measures scroll velocity and
+       acceleration, then steps a set of damped springs:
+         1. Hero dot field   - a spring lattice; scrolling sends a travelling
+                               wave through it, the cursor pushes dots away
+         2. Hero name        - each letter is a spring-mass that trails behind
+                               fast scrolls and wobbles back into place
+         3. Section skew     - content shears with scroll speed, jelly settle
+         4. Skill pendulums  - pills hang from their top edge and swing when
+                               scrolling speeds up or stops
+         5. Gravity headline - contact heading words drop in and bounce
+         6. Progress bar + magnetic buttons
+       ===================================================================== */
+    const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const FINE = matchMedia('(pointer: fine)').matches;
+    const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+    // Semi-implicit Euler damped spring toward `target`
+    const spring = (s, target, k, c, dt, f = 0) => {
+      s.v += (-k * (s.x - target) - c * s.v + f) * dt;
+      s.x += s.v * dt;
+    };
+    const S = () => ({ x: 0, v: 0 });
+    const setT = (el, t) => { if (el._t !== t) { el.style.transform = t; el._t = t; } };
+
+    const pointer = { x: -1e4, y: -1e4 };
+    addEventListener('pointermove', e => { pointer.x = e.clientX; pointer.y = e.clientY; }, { passive: true });
+    document.documentElement.addEventListener('pointerleave', () => { pointer.x = pointer.y = -1e4; });
+
+    // ---------- 1. Dot field ----------
+    const cv = document.getElementById('field');
+    const ctx = cv.getContext('2d');
+    let dots = [], FW = 0, FH = 0;
+    function buildField() {
+      const r = cv.getBoundingClientRect();
+      const dpr = Math.min(devicePixelRatio || 1, 2);
+      FW = r.width; FH = r.height;
+      cv.width = FW * dpr; cv.height = FH * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      dots = [];
+      const g = FW < 720 ? 28 : 34;
+      for (let y = g / 2; y < FH; y += g) for (let x = g / 2; x < FW; x += g) {
+        const nx = x / FW - 0.72, ny = y / FH - 0.42;
+        const m = 1 - Math.hypot(nx * 1.25, ny * 1.5) * 1.55;   // radial fade, like the old grid mask
+        if (m > 0.03) dots.push({ ox: x, oy: y, x: 0, y: 0, vx: 0, vy: 0, m });
+      }
+    }
+    function drawField(dt, t, vel) {
+      ctx.clearRect(0, 0, FW, FH);
+      const mx = pointer.x, my = pointer.y + scrollY;    // hero sits at page top
+      const amp = clamp(vel * 0.03, -46, 46);
+      const R = 150, R2 = R * R;
+      ctx.fillStyle = '#0a0a0a';
+      for (const d of dots) {
+        // travelling wave whose height follows scroll speed
+        const ty = amp * Math.sin(d.ox * 0.011 - t * 5 + d.oy * 0.004);
+        let fx = -90 * d.x - 9 * d.vx;
+        let fy = -90 * (d.y - ty) - 9 * d.vy;
+        const dx = d.ox + d.x - mx, dy = d.oy + d.y - my, q = dx * dx + dy * dy;
+        if (q < R2 && q > 1) {
+          const dist = Math.sqrt(q), f = (1 - dist / R) ** 2 * 5200;
+          fx += dx / dist * f; fy += dy / dist * f;
+        }
+        d.vx += fx * dt; d.vy += fy * dt;
+        d.x += d.vx * dt; d.y += d.vy * dt;
+        const disp = Math.min(Math.hypot(d.x, d.y) / 18, 1);
+        ctx.globalAlpha = d.m * (0.16 + disp * 0.6);
+        const rad = 1.05 + disp * 1.4;
+        ctx.beginPath(); ctx.arc(d.ox + d.x, d.oy + d.y, rad, 0, 6.2832); ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    }
+    buildField();
+
+    if (REDUCED) {
+      drawField(0, 0, 0);
+      addEventListener('resize', () => { buildField(); drawField(0, 0, 0); });
+    } else {
+      // ---------- 2. Hero letters ----------
+      const h1 = document.querySelector('.hero h1');
+      const splitChars = el => [...el.childNodes].forEach(n => {
+        if (n.nodeType === 3) {
+          const frag = document.createDocumentFragment();
+          for (const c of n.textContent) {
+            if (!c.trim()) { frag.append(c); continue; }
+            const s = document.createElement('span');
+            s.className = 'ch'; s.textContent = c; s.setAttribute('aria-hidden', 'true');
+            frag.append(s);
+          }
+          n.replaceWith(frag);
+        } else if (n.nodeType === 1 && n.tagName !== 'BR') splitChars(n);
+      });
+      splitChars(h1);
+      const chars = [...h1.querySelectorAll('.ch')].map((el, i) => ({
+        el, x: S(), y: S(), r: S(), bx: 0, by: 0,
+        lag: 0.55 + (i % 5) * 0.18 + Math.random() * 0.25,    // heavier letters trail further
+        spin: (Math.random() - 0.5) * 2
+      }));
+      const measureChars = () => chars.forEach(c => {
+        const r = c.el.getBoundingClientRect();
+        c.bx = r.left + r.width / 2 - c.x.x;
+        c.by = r.top + scrollY + r.height / 2 - c.y.x;
+      });
+
+      // ---------- 3. Section skew ----------
+      const skewEls = [...document.querySelectorAll('section > .container')];
+      const skew = S();
+
+      // ---------- 4. Pendulum pills ----------
+      const pills = [...document.querySelectorAll('.skill, .tag')].map(el => {
+        const p = { el, a: S(), dir: (Math.random() < 0.5 ? -1 : 1) * (0.6 + Math.random() * 0.8), on: false };
+        el.addEventListener('pointerenter', e => { p.a.v += clamp(e.movementX * 9, -260, 260) || p.dir * 120; });
+        return p;
+      });
+      const pillIO = new IntersectionObserver(es => es.forEach(e => {
+        const p = pills.find(p => p.el === e.target); if (p) p.on = e.isIntersecting;
+      }));
+      pills.forEach(p => pillIO.observe(p.el));
+
+      // ---------- 5. Gravity headline ----------
+      const h2 = document.querySelector('.contact h2');
+      const text = h2.textContent;
+      h2.setAttribute('aria-label', text);
+      h2.textContent = '';
+      const words = text.split(' ').map((w, i, arr) => {
+        const s = document.createElement('span');
+        s.className = 'word'; s.setAttribute('aria-hidden', 'true');
+        s.textContent = w + (i < arr.length - 1 ? ' ' : '');
+        h2.append(s);
+        s.style.opacity = '0';
+        return { el: s, y: -180, vy: 0, delay: i * 0.11, tilt: (i % 2 ? 1 : -1) * (4 + Math.random() * 5), done: false };
+      });
+      let dropStart = null;
+      new IntersectionObserver((es, o) => es.forEach(e => {
+        if (e.isIntersecting) { dropStart = performance.now() / 1000; o.disconnect(); }
+      }), { threshold: 0.6 }).observe(h2);
+
+      // ---------- 6. Progress + magnetic buttons ----------
+      const bar = document.getElementById('progress');
+      const prog = S();
+      const mags = [...document.querySelectorAll('.btn')].map(b => {
+        const m = { el: b, x: S(), y: S(), tx: 0, ty: 0 };
+        if (FINE) {
+          b.addEventListener('pointermove', e => {
+            const r = b.getBoundingClientRect();
+            m.tx = (e.clientX - (r.left - m.x.x) - r.width / 2) * 0.28;
+            m.ty = (e.clientY - (r.top - m.y.x) - r.height / 2) * 0.4;
+          });
+          b.addEventListener('pointerleave', () => { m.tx = m.ty = 0; });
+        }
+        return m;
+      });
+
+      // ---------- Main loop ----------
+      let lastT = performance.now(), lastY = scrollY, vel = 0, prevVel = 0, acc = 0;
+      function frame(now) {
+        const dt = clamp((now - lastT) / 1000, 1 / 240, 1 / 30);
+        const t = now / 1000;
+        lastT = now;
+        const y = scrollY;
+        vel += ((y - lastY) / dt - vel) * Math.min(1, dt * 14);   // smoothed px/s
+        lastY = y;
+        acc += ((vel - prevVel) / dt - acc) * Math.min(1, dt * 10); // smoothed px/s²
+        prevVel = vel;
+        const vh = innerHeight;
+
+        // 1 + 2: hero (only while visible)
+        if (y < FH) {
+          drawField(dt, t, vel);
+          for (const c of chars) {
+            let tx = 0;
+            let ty = clamp(vel * 0.03 * c.lag, -90, 90);
+            let tr = clamp(vel * 0.005 * c.spin, -16, 16);
+            if (FINE) {
+              const dx = c.bx + c.x.x - pointer.x, dy = c.by - y + c.y.x - pointer.y, d = Math.hypot(dx, dy);
+              if (d < 170 && d > 0.5) {
+                const f = (1 - d / 170) ** 2 * 80;
+                tx += dx / d * f; ty += dy / d * f; tr += dx / d * f * 0.2;
+              }
+            }
+            spring(c.x, tx, 170, 11, dt);
+            spring(c.y, ty, 140, 9, dt);
+            spring(c.r, tr, 120, 8, dt);
+            setT(c.el, `translate3d(${c.x.x.toFixed(1)}px,${c.y.x.toFixed(1)}px,0) rotate(${c.r.x.toFixed(2)}deg)`);
+          }
+        }
+
+        // 3: skew
+        spring(skew, clamp(vel * 0.0011, -1.8, 1.8), 90, 9, dt);
+        const sk = Math.abs(skew.x) < 0.01 ? '' : `skewY(${skew.x.toFixed(2)}deg)`;
+        for (const el of skewEls) setT(el, sk);
+
+        // 4: pendulums - inertial torque from scroll acceleration
+        const torque = clamp(acc * 0.06, -1800, 1800);
+        for (const p of pills) {
+          if (!p.on && Math.abs(p.a.x) < 0.05) continue;
+          spring(p.a, 0, 150, 4.5, dt, torque * p.dir);
+          p.a.x = clamp(p.a.x, -35, 35);
+          setT(p.el, Math.abs(p.a.x) < 0.05 ? '' : `rotate(${p.a.x.toFixed(2)}deg)`);
+        }
+
+        // 5: gravity headline
+        if (dropStart !== null) for (const w of words) {
+          if (w.done || t - dropStart < w.delay) continue;
+          w.vy += 3200 * dt; w.y += w.vy * dt;
+          if (w.y > 0) {
+            w.y = 0; w.vy = -w.vy * 0.38;
+            if (Math.abs(w.vy) < 70) { w.vy = 0; w.done = true; }
+          }
+          w.el.style.opacity = clamp(1 + w.y / 180, 0, 1).toFixed(2);
+          setT(w.el, w.done ? '' : `translateY(${w.y.toFixed(1)}px) rotate(${(w.y / -180 * w.tilt).toFixed(2)}deg)`);
+        }
+
+        // 6: progress bar + magnets
+        const max = document.documentElement.scrollHeight - vh;
+        spring(prog, max > 0 ? y / max : 0, 140, 22, dt);
+        setT(bar, `scaleX(${clamp(prog.x, 0, 1).toFixed(4)})`);
+        for (const m of mags) {
+          spring(m.x, m.tx, 200, 14, dt);
+          spring(m.y, m.ty, 200, 14, dt);
+          setT(m.el, Math.abs(m.x.x) + Math.abs(m.y.x) < 0.05 ? '' : `translate(${m.x.x.toFixed(1)}px,${m.y.x.toFixed(1)}px)`);
+        }
+
+        requestAnimationFrame(frame);
+      }
+
+      measureChars();
+      document.fonts && document.fonts.ready.then(() => { measureChars(); });
+      addEventListener('resize', () => { buildField(); measureChars(); });
+      requestAnimationFrame(frame);
+    }
   </script>
 </body>
 </html>
