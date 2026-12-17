@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ramiz Hajj — Software & Data Engineer</title>
+  <meta name="description" content="Ramiz Hajj is a software and data engineer in San Diego, CA, building data pipelines, databases, and analytics for aerospace systems." />
+  <meta property="og:title" content="Ramiz Hajj — Software & Data Engineer" />
+  <meta property="og:description" content="Software and data engineer building data pipelines, databases, and analytics for aerospace systems." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='black'/><text x='50' y='66' font-size='48' font-family='Helvetica,Arial,sans-serif' font-weight='700' fill='white' text-anchor='middle'>RH</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --black: #0a0a0a;
+      --white: #ffffff;
+      --gray-50: #fafafa;
+      --gray-100: #f2f2f2;
+      --gray-200: #e5e5e5;
+      --gray-400: #a3a3a3;
+      --gray-500: #737373;
+      --gray-600: #525252;
+      --max: 1080px;
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+    body {
+      font-family: var(--sans);
+      color: var(--black);
+      background: var(--white);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+    /* ---------- Nav ---------- */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+      background: rgba(255,255,255,0.85);
+      backdrop-filter: saturate(180%) blur(12px);
+      -webkit-backdrop-filter: saturate(180%) blur(12px);
+      border-bottom: 1px solid transparent;
+      transition: border-color .3s;
+    }
+    nav.scrolled { border-bottom-color: var(--gray-200); }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .logo { font-weight: 800; letter-spacing: -0.02em; font-size: 18px; }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a {
+      font-size: 14px; font-weight: 500; color: var(--gray-500);
+      position: relative; transition: color .2s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--black); }
+    .nav-links a::after {
+      content: ""; position: absolute; left: 0; bottom: -4px; height: 1px; width: 0;
+      background: var(--black); transition: width .25s;
+    }
+    .nav-links a.active::after, .nav-links a:hover::after { width: 100%; }
+    .menu-btn { display: none; background: none; border: 0; cursor: pointer; padding: 8px; }
+    .menu-btn span { display: block; width: 22px; height: 2px; background: var(--black); margin: 5px 0; transition: .3s; }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      min-height: 100vh; display: flex; align-items: center;
+      padding-top: 64px; position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: ""; position: absolute; inset: 0;
+      background-image:
+        linear-gradient(var(--gray-100) 1px, transparent 1px),
+        linear-gradient(90deg, var(--gray-100) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(ellipse at 70% 40%, black 10%, transparent 70%);
+      -webkit-mask-image: radial-gradient(ellipse at 70% 40%, black 10%, transparent 70%);
+      z-index: -1;
+    }
+    .eyebrow {
+      font-family: var(--mono); font-size: 13px; color: var(--gray-500);
+      letter-spacing: 0.04em; margin-bottom: 24px; display: flex; align-items: center; gap: 10px;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--black); animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .25; } }
+    .hero h1 {
+      font-size: clamp(48px, 9vw, 104px); font-weight: 800;
+      letter-spacing: -0.045em; line-height: 0.95; margin-bottom: 28px;
+    }
+    .hero h1 .outline { color: transparent; -webkit-text-stroke: 1.5px var(--black); }
+    .hero p.lead { font-size: clamp(18px, 2.2vw, 22px); color: var(--gray-600); max-width: 620px; margin-bottom: 40px; }
+    .btns { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 14px 24px; font-size: 15px; font-weight: 600;
+      border: 1.5px solid var(--black); border-radius: 999px; transition: all .2s;
+    }
+    .btn svg { width: 18px; height: 18px; }
+    .btn-primary { background: var(--black); color: var(--white); }
+    .btn-primary:hover { background: var(--white); color: var(--black); }
+    .btn-ghost:hover { background: var(--black); color: var(--white); }
+    .scroll-hint {
+      position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%);
+      font-family: var(--mono); font-size: 11px; color: var(--gray-400); letter-spacing: .15em;
+      display: flex; flex-direction: column; align-items: center; gap: 10px;
+    }
+    .scroll-hint::after { content: ""; width: 1px; height: 40px; background: linear-gradient(var(--gray-400), transparent); animation: drop 2s infinite; }
+    @keyframes drop { 0% { transform: scaleY(0); transform-origin: top; } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
+
+    /* ---------- Sections ---------- */
+    section { padding: 120px 0; }
+    .section-head { display: flex; align-items: baseline; gap: 16px; margin-bottom: 56px; }
+    .section-num { font-family: var(--mono); font-size: 14px; color: var(--gray-400); }
+    .section-head h2 { font-size: clamp(32px, 5vw, 48px); font-weight: 800; letter-spacing: -0.03em; }
+    .section-head .line { flex: 1; height: 1px; background: var(--gray-200); }
+
+    /* About */
+    .about-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 64px; align-items: start; }
+    .about-text p { font-size: 18px; color: var(--gray-600); margin-bottom: 20px; }
+    .about-text p strong { color: var(--black); font-weight: 600; }
+    .stats { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--gray-200); border-radius: 16px; overflow: hidden; }
+    .stat { padding: 28px 24px; border-right: 1px solid var(--gray-200); border-bottom: 1px solid var(--gray-200); }
+    .stat:nth-child(2n) { border-right: 0; }
+    .stat:nth-last-child(-n+2) { border-bottom: 0; }
+    .stat .num { font-size: 36px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; }
+    .stat .label { font-size: 13px; color: var(--gray-500); margin-top: 6px; }
+
+    /* Experience */
+    .experience { background: var(--gray-50); }
+    .timeline { position: relative; }
+    .job {
+      display: grid; grid-template-columns: 220px 1fr; gap: 48px;
+      padding: 40px 0; border-top: 1px solid var(--gray-200);
+    }
+    .job:last-child { border-bottom: 1px solid var(--gray-200); }
+    .job-meta .date { font-family: var(--mono); font-size: 13px; color: var(--gray-500); }
+    .job-meta .loc { font-size: 13px; color: var(--gray-400); margin-top: 4px; }
+    .job h3 { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
+    .job .company { font-size: 16px; color: var(--gray-600); margin-bottom: 20px; }
+    .job ul { list-style: none; }
+    .job li { position: relative; padding-left: 22px; margin-bottom: 12px; color: var(--gray-600); font-size: 15.5px; }
+    .job li::before { content: ""; position: absolute; left: 0; top: 11px; width: 10px; height: 1px; background: var(--black); }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+    .tag {
+      font-family: var(--mono); font-size: 12px; padding: 5px 12px;
+      border: 1px solid var(--gray-200); border-radius: 999px; background: var(--white); color: var(--gray-600);
+    }
+    .badge {
+      display: inline-block; font-family: var(--mono); font-size: 11px; font-weight: 500;
+      background: var(--black); color: var(--white); padding: 3px 10px; border-radius: 999px;
+      margin-left: 10px; vertical-align: middle; letter-spacing: .03em;
+    }
+
+    /* Education */
+    .edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .edu-card {
+      border: 1px solid var(--gray-200); border-radius: 16px; padding: 36px;
+      transition: transform .25s, border-color .25s, box-shadow .25s;
+    }
+    .edu-card:hover { transform: translateY(-4px); border-color: var(--black); box-shadow: 0 12px 32px rgba(0,0,0,.06); }
+    .edu-card .date { font-family: var(--mono); font-size: 13px; color: var(--gray-500); margin-bottom: 20px; }
+    .edu-card h3 { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 6px; }
+    .edu-card .degree { color: var(--gray-600); }
+    .edu-card .loc { font-size: 13px; color: var(--gray-400); margin-top: 16px; }
+
+    /* Skills */
+    .skills { background: var(--gray-50); }
+    .skill-groups { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .skill-group { background: var(--white); border: 1px solid var(--gray-200); border-radius: 16px; padding: 32px; }
+    .skill-group h4 { font-family: var(--mono); font-size: 12px; font-weight: 500; color: var(--gray-500); letter-spacing: .1em; text-transform: uppercase; margin-bottom: 20px; }
+    .skill-list { display: flex; flex-wrap: wrap; gap: 8px; }
+    .skill {
+      font-size: 14px; font-weight: 500; padding: 8px 16px; border: 1px solid var(--gray-200);
+      border-radius: 999px; transition: all .2s; cursor: default;
+    }
+    .skill:hover { background: var(--black); color: var(--white); border-color: var(--black); }
+
+    /* Contact */
+    .contact { background: var(--black); color: var(--white); text-align: center; padding: 140px 0 120px; }
+    .contact .section-num { color: var(--gray-500); }
+    .contact h2 { font-size: clamp(40px, 7vw, 80px); font-weight: 800; letter-spacing: -0.04em; line-height: 1; margin: 16px 0 24px; }
+    .contact p { color: var(--gray-400); font-size: 18px; max-width: 520px; margin: 0 auto 48px; }
+    .contact .btn { border-color: var(--white); }
+    .contact .btn-primary { background: var(--white); color: var(--black); }
+    .contact .btn-primary:hover { background: transparent; color: var(--white); }
+    .contact .btn-ghost { color: var(--white); }
+    .contact .btn-ghost:hover { background: var(--white); color: var(--black); }
+    .contact .btns { justify-content: center; }
+    footer {
+      background: var(--black); color: var(--gray-500); font-size: 13px;
+      border-top: 1px solid #222; padding: 28px 0;
+    }
+    footer .container { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    footer a:hover { color: var(--white); }
+
+    /* Reveal on scroll */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      html { scroll-behavior: auto; }
+      .dot, .scroll-hint::after { animation: none; }
+    }
+
+    /* Responsive */
+    @media (max-width: 860px) {
+      .about-grid, .edu-grid { grid-template-columns: 1fr; gap: 40px; }
+      .skill-groups { grid-template-columns: 1fr; }
+      .job { grid-template-columns: 1fr; gap: 12px; }
+      section { padding: 88px 0; }
+    }
+    @media (max-width: 720px) {
+      .menu-btn { display: block; }
+      .nav-links {
+        position: absolute; top: 64px; left: 0; right: 0; flex-direction: column; gap: 0;
+        background: var(--white); border-bottom: 1px solid var(--gray-200);
+        max-height: 0; overflow: hidden; transition: max-height .3s;
+      }
+      .nav-links.open { max-height: 400px; }
+      .nav-links li a { display: block; padding: 16px 24px; }
+      .nav-links a::after { display: none; }
+      .menu-btn.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+      .menu-btn.open span:nth-child(2) { opacity: 0; }
+      .menu-btn.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+      .stat .num { font-size: 28px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav id="nav">
+    <div class="container nav-inner">
+      <a href="#top" class="logo">RH.</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">About</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero" id="top">
+    <div class="container">
+      <div class="eyebrow"><span class="dot"></span>San Diego, CA &nbsp;·&nbsp; Software &amp; Data Engineer</div>
+      <h1>Ramiz<br /><span class="outline">Hajj.</span></h1>
+      <p class="lead">I build data pipelines, databases and analytics that turn terabytes of raw aerospace sensor data into tools engineers can use.</p>
+      <div class="btns">
+        <a class="btn btn-primary" href="https://github.com/ramizhajj1" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+          GitHub
+        </a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/ramizhajj/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+          LinkedIn
+        </a>
+        <a class="btn btn-ghost" href="#contact">Get in touch</a>
+      </div>
+    </div>
+    <div class="scroll-hint">SCROLL</div>
+  </header>
+
+  <!-- About -->
+  <section id="about">
+    <div class="container">
+      <div class="section-head reveal"><span class="section-num">01</span><h2>About</h2><span class="line"></span></div>
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <p>I'm a <strong>software engineer at Northrop Grumman</strong>, where I lead data engineering work for a major aerospace program: building ETL pipelines, designing databases, and delivering forecasts that help keep aircraft flying.</p>
+          <p>I earned my <strong>B.S. in Computer Science from UC San Diego</strong> and I'm pursuing an <strong>M.S. in Data Science at UCLA</strong>. Before Northrop, I did computer vision research at the <strong>Salk Institute</strong> on SLEAP, an open-source pose estimation tool.</p>
+          <p>I like problems where messy, inaccessible data becomes something people can act on.</p>
+        </div>
+        <div class="stats reveal">
+          <div class="stat"><div class="num" data-count="5" data-suffix="+ TB">0</div><div class="label">Sensor data processed</div></div>
+          <div class="stat"><div class="num" data-count="90" data-suffix="%">0</div><div class="label">Shorter test cycles</div></div>
+          <div class="stat"><div class="num" data-count="1000" data-suffix="+">0</div><div class="label">SLEAP users supported</div></div>
+          <div class="stat"><div class="num" data-count="18" data-suffix="+">0</div><div class="label">Database tables designed</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <section id="experience" class="experience">
+    <div class="container">
+      <div class="section-head reveal"><span class="section-num">02</span><h2>Experience</h2><span class="line"></span></div>
+      <div class="timeline">
+
+        <article class="job reveal">
+          <div class="job-meta">
+            <div class="date">Jan 2025 — Present</div>
+            <div class="loc">San Diego, CA</div>
+          </div>
+          <div>
+            <h3>Associate Software Engineer <span class="badge">CURRENT</span></h3>
+            <div class="company">Northrop Grumman</div>
+            <ul>
+              <li>Served as lead data engineer on a Python ETL pipeline processing 5+ TB of binary flight sensor data for a major aerospace program, cutting a months-long process down to days.</li>
+              <li>Architected an MSSQL database with 18+ tables and millions of rows of per-second telemetry, powering an application used by engineers across two programs.</li>
+              <li>Built an end-to-end Python pipeline that turns 4+ GB of monthly Excel and OCR-extracted PDF data into three-year forecasts that predict system failures and guide aircraft maintenance.</li>
+              <li>Delivered forecasts through 5+ automated Tableau dashboards, helping customers order parts ahead of need.</li>
+              <li>Contributed to an object detection and OCR pipeline that identifies document elements, extracts text and auto-aligns pages across a 1,000+ page technical manual.</li>
+            </ul>
+            <div class="tags"><span class="tag">Python</span><span class="tag">MSSQL</span><span class="tag">ETL</span><span class="tag">Tableau</span><span class="tag">OCR</span><span class="tag">Computer Vision</span></div>
+          </div>
+        </article>
+
+        <article class="job reveal">
+          <div class="job-meta">
+            <div class="date">Jun 2024 — Jan 2025</div>
+            <div class="loc">San Diego, CA</div>
+          </div>
+          <div>
+            <h3>Software Engineering Intern</h3>
+            <div class="company">Northrop Grumman</div>
+            <ul>
+              <li>Wrote Python scripts automating 20+ test cases that verify 60+ software requirements for unmanned aerial vehicle software, reducing test cycle length by 90%.</li>
+              <li>Developed unit tests with GoogleTest to verify software changes and requirement updates, covering edge cases.</li>
+              <li>Built a SQLite-backed dashboard that parsed automated HTML test reports and flagged timing discrepancies, helping debuggers resolve unexplained failed test runs.</li>
+            </ul>
+            <div class="tags"><span class="tag">Python</span><span class="tag">GoogleTest</span><span class="tag">SQLite</span><span class="tag">Test Automation</span></div>
+          </div>
+        </article>
+
+        <article class="job reveal">
+          <div class="job-meta">
+            <div class="date">Jan 2024 — Aug 2024</div>
+            <div class="loc">La Jolla, CA</div>
+          </div>
+          <div>
+            <h3>Research Intern</h3>
+            <div class="company">Salk Institute for Biological Studies</div>
+            <ul>
+              <li>Migrated the computer vision backend of SLEAP, a pose estimation and tracking application used by 1,000+ users, from TensorFlow to PyTorch.</li>
+              <li>Developed and deployed a Google Cloud Platform web application for the CoSyNe conference, letting 300+ attendees use SLEAP remotely with no local installation.</li>
+              <li>Designed and added interactive front-end components to the SLEAP application.</li>
+            </ul>
+            <div class="tags"><span class="tag">PyTorch</span><span class="tag">TensorFlow</span><span class="tag">GCP</span><span class="tag">Computer Vision</span></div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Education -->
+  <section id="education">
+    <div class="container">
+      <div class="section-head reveal"><span class="section-num">03</span><h2>Education</h2><span class="line"></span></div>
+      <div class="edu-grid">
+        <div class="edu-card reveal">
+          <div class="date">Expected Dec 2028</div>
+          <h3>University of California, Los Angeles</h3>
+          <div class="degree">M.S. in Engineering, Data Science</div>
+          <div class="loc">Los Angeles, CA</div>
+        </div>
+        <div class="edu-card reveal">
+          <div class="date">Dec 2024</div>
+          <h3>University of California, San Diego</h3>
+          <div class="degree">B.S. in Computer Science</div>
+          <div class="loc">La Jolla, CA</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills" class="skills">
+    <div class="container">
+      <div class="section-head reveal"><span class="section-num">04</span><h2>Skills</h2><span class="line"></span></div>
+      <div class="skill-groups">
+        <div class="skill-group reveal">
+          <h4>Languages</h4>
+          <div class="skill-list"><span class="skill">Python</span><span class="skill">Java</span><span class="skill">SQL</span></div>
+        </div>
+        <div class="skill-group reveal">
+          <h4>Data &amp; ML</h4>
+          <div class="skill-list"><span class="skill">Pandas</span><span class="skill">scikit-learn</span><span class="skill">TensorFlow</span><span class="skill">PyTorch</span><span class="skill">Tableau</span></div>
+        </div>
+        <div class="skill-group reveal">
+          <h4>Tools &amp; Platforms</h4>
+          <div class="skill-list"><span class="skill">MSSQL</span><span class="skill">SQLite</span><span class="skill">Git</span><span class="skill">GCP</span><span class="skill">GoogleTest</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="contact">
+    <div class="container reveal">
+      <span class="section-num">05 — Contact</span>
+      <h2>Let's work together.</h2>
+      <p>I'm always open to conversations about data engineering, software and new opportunities.</p>
+      <div class="btns">
+        <a class="btn btn-primary" href="mailto:ramiz.hajj@gmail.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+          Email me
+        </a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/ramizhajj/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn btn-ghost" href="https://github.com/ramizhajj1" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <span>© <span id="year"></span> Ramiz Hajj</span>
+      <span><a href="https://github.com/ramizhajj1" target="_blank" rel="noopener">github.com/ramizhajj1</a></span>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Nav border on scroll
+    const nav = document.getElementById('nav');
+    const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 10);
+    window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+    // Mobile menu
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', () => { navLinks.classList.toggle('open'); menuBtn.classList.toggle('open'); });
+    navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { navLinks.classList.remove('open'); menuBtn.classList.remove('open'); }));
+
+    // Reveal on scroll + count-up stats
+    const countUp = el => {
+      const target = +el.dataset.count, suffix = el.dataset.suffix || '';
+      const start = performance.now(), dur = 1400;
+      const tick = now => {
+        const p = Math.min((now - start) / dur, 1), eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(target * eased).toLocaleString() + suffix;
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    };
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('visible');
+        e.target.querySelectorAll('[data-count]').forEach(countUp);
+        io.unobserve(e.target);
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    // Active nav link
+    const sections = [...document.querySelectorAll('section[id]')];
+    const links = [...navLinks.querySelectorAll('a')];
+    const spy = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id));
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    sections.forEach(s => spy.observe(s));
+  </script>
+</body>
+</html>
