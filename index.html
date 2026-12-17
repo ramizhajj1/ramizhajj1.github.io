@@ -4,346 +4,428 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ramiz Hajj — Software & Data Engineer</title>
-  <meta name="description" content="Ramiz Hajj is a software and data engineer in San Diego, CA, building data pipelines, databases, and analytics for aerospace systems." />
+  <meta name="description" content="Ramiz Hajj is a software and data engineer in San Diego, CA, turning raw aerospace sensor data into pipelines, databases and dashboards engineers use." />
   <meta property="og:title" content="Ramiz Hajj — Software & Data Engineer" />
-  <meta property="og:description" content="Software and data engineer building data pipelines, databases, and analytics for aerospace systems." />
+  <meta property="og:description" content="Turning raw aerospace sensor data into pipelines, databases and dashboards engineers use." />
   <meta property="og:type" content="website" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='black'/><text x='50' y='66' font-size='48' font-family='Helvetica,Arial,sans-serif' font-weight='700' fill='white' text-anchor='middle'>RH</text></svg>" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%231d1d1f'/><text x='50' y='65' font-size='44' font-family='Helvetica,Arial,sans-serif' font-weight='700' fill='white' text-anchor='middle'>RH</text></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --black: #0a0a0a;
-      --white: #ffffff;
-      --gray-50: #fafafa;
-      --gray-100: #f2f2f2;
-      --gray-200: #e5e5e5;
-      --gray-400: #a3a3a3;
-      --gray-500: #737373;
-      --gray-600: #525252;
-      --max: 1080px;
-      --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --ink: #1d1d1f;
+      --ink-2: #6e6e73;
+      --ink-3: #86868b;
+      --line: #d2d2d7;
+      --tile: #f5f5f7;
+      --bg: #ffffff;
+      --dark: #000000;
+      --max: 1024px;
+      --wide: 1200px;
+      --ease: cubic-bezier(.28, .11, .32, 1);
+      --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      --mono: "SF Mono", "JetBrains Mono", ui-monospace, Menlo, monospace;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+    html { scroll-behavior: smooth; scroll-padding-top: 44px; }
     body {
-      font-family: var(--sans);
-      color: var(--black);
-      background: var(--white);
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
+      font-family: var(--sans); color: var(--ink); background: var(--bg);
+      line-height: 1.47; letter-spacing: -0.012em;
+      -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
     }
     a { color: inherit; text-decoration: none; }
-    .container { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 22px; }
+    .wide { max-width: var(--wide); margin: 0 auto; padding: 0 22px; }
 
-    /* ---------- Nav ---------- */
+    /* ---------- Nav (Apple-style global bar) ---------- */
     nav {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 50;
-      background: rgba(255,255,255,0.85);
-      backdrop-filter: saturate(180%) blur(12px);
-      -webkit-backdrop-filter: saturate(180%) blur(12px);
-      border-bottom: 1px solid transparent;
-      transition: border-color .3s;
+      position: fixed; inset: 0 0 auto 0; z-index: 100; height: 44px;
+      background: rgba(255,255,255,.72);
+      backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid rgba(0,0,0,.08);
     }
-    nav.scrolled { border-bottom-color: var(--gray-200); }
-    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; }
-    .logo { font-weight: 800; letter-spacing: -0.02em; font-size: 18px; }
+    .nav-inner { height: 44px; display: flex; align-items: center; justify-content: space-between; max-width: var(--max); margin: 0 auto; padding: 0 22px; }
+    .logo { font-weight: 600; font-size: 17px; letter-spacing: -0.02em; }
     .nav-links { display: flex; gap: 32px; list-style: none; }
-    .nav-links a {
-      font-size: 14px; font-weight: 500; color: var(--gray-500);
-      position: relative; transition: color .2s;
+    .nav-links a { font-size: 12px; color: rgba(0,0,0,.8); transition: color .2s; }
+    .nav-links a:hover, .nav-links a.active { color: #000; }
+    .nav-links a.active { font-weight: 600; }
+    .nav-cta {
+      font-size: 12px; font-weight: 500; color: #fff; background: var(--ink);
+      padding: 5px 14px; border-radius: 980px; transition: background .2s;
     }
-    .nav-links a:hover, .nav-links a.active { color: var(--black); }
-    .nav-links a::after {
-      content: ""; position: absolute; left: 0; bottom: -4px; height: 1px; width: 0;
-      background: var(--black); transition: width .25s;
-    }
-    .nav-links a.active::after, .nav-links a:hover::after { width: 100%; }
-    .menu-btn { display: none; background: none; border: 0; cursor: pointer; padding: 8px; }
-    .menu-btn span { display: block; width: 22px; height: 2px; background: var(--black); margin: 5px 0; transition: .3s; }
+    .nav-cta:hover { background: #000; }
+    .menu-btn { display: none; background: none; border: 0; width: 44px; height: 44px; cursor: pointer; margin-right: -12px; }
+    .menu-btn span { display: block; width: 17px; height: 1.5px; background: var(--ink); margin: 5px auto; transition: transform .3s var(--ease), opacity .2s; }
+
+    /* ---------- Shared type ---------- */
+    .eyebrow { font-size: 17px; font-weight: 600; color: var(--ink-2); margin-bottom: 8px; }
+    .headline { font-size: clamp(40px, 6vw, 64px); font-weight: 700; letter-spacing: -0.03em; line-height: 1.06; }
+    .subhead { font-size: clamp(19px, 2.2vw, 24px); color: var(--ink-2); line-height: 1.35; margin-top: 16px; max-width: 680px; font-weight: 400; }
+    section { padding: 120px 0; }
+
+    /* Reveal */
+    .reveal { opacity: 0; transform: translateY(32px); transition: opacity 1s var(--ease), transform 1s var(--ease); }
+    .reveal.in { opacity: 1; transform: none; }
+    .d1 { transition-delay: .08s; } .d2 { transition-delay: .16s; } .d3 { transition-delay: .24s; }
 
     /* ---------- Hero ---------- */
-    .hero {
-      min-height: 100vh; display: flex; align-items: center;
-      padding-top: 64px; position: relative; overflow: hidden;
-    }
-    #field { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
-    .hero > .container { position: relative; z-index: 1; }
-    .ch, .word { display: inline-block; will-change: transform; }
-    .word { white-space: pre; }
-    #progress {
-      position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 60;
-      background: var(--black); transform: scaleX(0); transform-origin: 0 50%; pointer-events: none;
-    }
-    .eyebrow {
-      font-family: var(--mono); font-size: 13px; color: var(--gray-500);
-      letter-spacing: 0.04em; margin-bottom: 24px; display: flex; align-items: center; gap: 10px;
-    }
-    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--black); animation: pulse 2s infinite; }
-    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .25; } }
-    .hero h1 {
-      font-size: clamp(48px, 9vw, 104px); font-weight: 800;
-      letter-spacing: -0.045em; line-height: 0.95; margin-bottom: 28px;
-    }
-    .hero h1 .outline { color: transparent; -webkit-text-stroke: 1.5px var(--black); }
-    .hero p.lead { font-size: clamp(18px, 2.2vw, 22px); color: var(--gray-600); max-width: 620px; margin-bottom: 40px; }
-    .btns { display: flex; gap: 12px; flex-wrap: wrap; }
+    .hero { height: 100vh; min-height: 640px; display: flex; align-items: center; justify-content: center; text-align: center; padding: 44px 22px 0; position: relative; }
+    .hero-inner { will-change: transform, opacity; }
+    .hero .role { font-size: clamp(19px, 2.4vw, 24px); font-weight: 600; color: var(--ink-2); margin-bottom: 10px; }
+    .hero h1 { font-size: clamp(60px, 12vw, 136px); font-weight: 700; letter-spacing: -0.045em; line-height: 1; }
+    .hero h1 .c { display: inline-block; text-align: center; }
+    .hero h1 .c.bin { color: var(--ink-3); font-family: var(--mono); font-weight: 400; }
+    .hero .tagline { font-size: clamp(21px, 2.8vw, 28px); line-height: 1.3; color: var(--ink); margin: 22px auto 0; max-width: 640px; font-weight: 500; }
+    .hero .ctas { margin-top: 36px; display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
     .btn {
-      display: inline-flex; align-items: center; gap: 10px;
-      padding: 14px 24px; font-size: 15px; font-weight: 600;
-      border: 1.5px solid var(--black); border-radius: 999px;
-      transition: background .2s, color .2s, border-color .2s; will-change: transform;
+      display: inline-flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 400;
+      padding: 12px 24px; border-radius: 980px; transition: background .25s, color .25s, border-color .25s;
+      border: 1px solid transparent;
     }
     .btn svg { width: 18px; height: 18px; }
-    .btn-primary { background: var(--black); color: var(--white); }
-    .btn-primary:hover { background: var(--white); color: var(--black); }
-    .btn-ghost:hover { background: var(--black); color: var(--white); }
-    .scroll-hint {
-      position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%);
-      font-family: var(--mono); font-size: 11px; color: var(--gray-400); letter-spacing: .15em;
-      display: flex; flex-direction: column; align-items: center; gap: 10px;
-    }
-    .scroll-hint::after { content: ""; width: 1px; height: 40px; background: linear-gradient(var(--gray-400), transparent); animation: drop 2s infinite; }
-    @keyframes drop { 0% { transform: scaleY(0); transform-origin: top; } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
+    .btn-dark { background: var(--ink); color: #fff; }
+    .btn-dark:hover { background: #000; }
+    .btn-line { border-color: var(--ink); color: var(--ink); }
+    .btn-line:hover { background: var(--ink); color: #fff; }
+    .scroll-cue { position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%); font-size: 12px; color: var(--ink-3); display: flex; flex-direction: column; align-items: center; gap: 6px; transition: opacity .4s; }
+    .scroll-cue svg { width: 14px; height: 14px; }
 
-    /* ---------- Sections ---------- */
-    section { padding: 120px 0; }
-    .section-head { display: flex; align-items: baseline; gap: 16px; margin-bottom: 56px; }
-    .section-num { font-family: var(--mono); font-size: 14px; color: var(--gray-400); }
-    .section-head h2 { font-size: clamp(32px, 5vw, 48px); font-weight: 800; letter-spacing: -0.03em; }
-    .section-head .line { flex: 1; height: 1px; background: var(--gray-200); }
+    /* ---------- About: words light up with scroll ---------- */
+    .statement { font-size: clamp(30px, 4.6vw, 52px); font-weight: 600; letter-spacing: -0.025em; line-height: 1.14; }
+    .statement .w { color: #d2d2d7; transition: color .35s linear; }
+    .statement .w.on { color: var(--ink); }
 
-    /* About */
-    .about-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 64px; align-items: start; }
-    .about-text p { font-size: 18px; color: var(--gray-600); margin-bottom: 20px; }
-    .about-text p strong { color: var(--black); font-weight: 600; }
-    .stats { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--gray-200); border-radius: 16px; overflow: hidden; }
-    .stat { padding: 28px 24px; border-right: 1px solid var(--gray-200); border-bottom: 1px solid var(--gray-200); }
-    .stat:nth-child(2n) { border-right: 0; }
-    .stat:nth-last-child(-n+2) { border-bottom: 0; }
-    .stat .num { font-size: 36px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; }
-    .stat .label { font-size: 13px; color: var(--gray-500); margin-top: 6px; }
+    /* ---------- Pipeline (sticky scrollytelling) ---------- */
+    .pipeline { background: var(--tile); padding: 0; }
+    .pipe-intro { padding: 120px 22px 40px; text-align: center; }
+    .pipe-intro .subhead { margin-left: auto; margin-right: auto; }
+    .pipe-track { height: 420vh; position: relative; }
+    .pipe-sticky {
+      position: sticky; top: 44px; height: calc(100vh - 44px);
+      display: flex; align-items: center;
+    }
+    .pipe-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 64px; align-items: center; width: 100%; }
+    .steps { list-style: none; }
+    .step { padding: 18px 0; cursor: pointer; }
+    .step .bar { height: 2px; background: var(--line); border-radius: 2px; overflow: hidden; margin-bottom: 18px; }
+    .step .bar i { display: block; height: 100%; width: 100%; background: var(--ink); transform: scaleX(0); transform-origin: left; }
+    .step h3 { font-size: 24px; font-weight: 600; letter-spacing: -0.02em; color: var(--ink-3); transition: color .4s var(--ease); display: flex; align-items: baseline; gap: 12px; }
+    .step h3 small { font-family: var(--mono); font-size: 12px; font-weight: 400; }
+    .step p { font-size: 17px; color: var(--ink-2); max-height: 0; opacity: 0; overflow: hidden; transition: max-height .6s var(--ease), opacity .5s var(--ease), margin .6s var(--ease); }
+    .step.on h3 { color: var(--ink); }
+    .step.on p { max-height: 140px; opacity: 1; margin-top: 8px; }
 
-    /* Experience */
-    .experience { background: var(--gray-50); }
-    .timeline { position: relative; }
-    .job {
-      display: grid; grid-template-columns: 220px 1fr; gap: 48px;
-      padding: 40px 0; border-top: 1px solid var(--gray-200);
+    .window {
+      background: #fff; border-radius: 18px; overflow: hidden;
+      box-shadow: 0 2px 4px rgba(0,0,0,.04), 0 24px 60px rgba(0,0,0,.10);
     }
-    .job:last-child { border-bottom: 1px solid var(--gray-200); }
-    .job-meta .date { font-family: var(--mono); font-size: 13px; color: var(--gray-500); }
-    .job-meta .loc { font-size: 13px; color: var(--gray-400); margin-top: 4px; }
-    .job h3 { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
-    .job .company { font-size: 16px; color: var(--gray-600); margin-bottom: 20px; }
-    .job ul { list-style: none; }
-    .job li { position: relative; padding-left: 22px; margin-bottom: 12px; color: var(--gray-600); font-size: 15.5px; }
-    .job li::before { content: ""; position: absolute; left: 0; top: 11px; width: 10px; height: 1px; background: var(--black); }
-    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
-    .tag {
-      font-family: var(--mono); font-size: 12px; padding: 5px 12px;
-      border: 1px solid var(--gray-200); border-radius: 999px; background: var(--white); color: var(--gray-600);
-      transform-origin: 50% -8px;
-    }
-    .badge {
-      display: inline-block; font-family: var(--mono); font-size: 11px; font-weight: 500;
-      background: var(--black); color: var(--white); padding: 3px 10px; border-radius: 999px;
-      margin-left: 10px; vertical-align: middle; letter-spacing: .03em;
-    }
+    .win-bar { height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 16px; border-bottom: 1px solid #ececf0; }
+    .win-bar .dots { display: flex; gap: 7px; }
+    .win-bar .dots i { width: 11px; height: 11px; border-radius: 50%; background: #e3e3e8; display: block; }
+    .win-title { flex: 1; text-align: center; font-family: var(--mono); font-size: 12px; color: var(--ink-2); margin-right: 49px; }
+    .win-body { padding: 18px 20px 20px; }
+    .tbl { width: 100%; border-collapse: collapse; font-family: var(--mono); font-size: 13px; font-variant-numeric: tabular-nums; }
+    .tbl th { text-align: left; font-weight: 500; font-size: 11px; color: var(--ink-2); text-transform: uppercase; letter-spacing: .04em; padding: 0 8px 8px; border-bottom: 1px solid var(--line); }
+    .tbl td { padding: 6px 8px; white-space: pre; color: #b0b0b6; transition: color .3s; }
+    .tbl td.done { color: var(--ink); }
+    .tbl.loaded tbody tr:nth-child(even) td { background: #fafafc; }
+    .win-meta { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; font-family: var(--mono); font-size: 12px; color: var(--ink-2); min-height: 20px; }
+    .chip { display: inline-flex; align-items: center; gap: 6px; background: var(--ink); color: #fff; padding: 3px 10px; border-radius: 980px; font-size: 11px; opacity: 0; transform: translateY(4px); transition: opacity .4s var(--ease), transform .4s var(--ease); }
+    .chip.show { opacity: 1; transform: none; }
+    .chart { margin-top: 14px; border-top: 1px solid #ececf0; padding-top: 14px; }
+    .chart svg { width: 100%; height: 120px; display: block; overflow: visible; }
+    .chart .lbl { font-family: var(--mono); font-size: 11px; color: var(--ink-2); display: flex; justify-content: space-between; margin-bottom: 6px; }
+    .pipe-note { text-align: center; font-size: 12px; color: var(--ink-3); padding: 0 22px 80px; }
 
-    /* Education */
-    .edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-    .edu-card {
-      border: 1px solid var(--gray-200); border-radius: 16px; padding: 36px;
-      transition: transform .25s, border-color .25s, box-shadow .25s;
-    }
-    .edu-card:hover { transform: translateY(-4px); border-color: var(--black); box-shadow: 0 12px 32px rgba(0,0,0,.06); }
-    .edu-card .date { font-family: var(--mono); font-size: 13px; color: var(--gray-500); margin-bottom: 20px; }
-    .edu-card h3 { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 6px; }
-    .edu-card .degree { color: var(--gray-600); }
-    .edu-card .loc { font-size: 13px; color: var(--gray-400); margin-top: 16px; }
+    /* ---------- Numbers bento ---------- */
+    .bento { display: grid; grid-template-columns: repeat(6, 1fr); gap: 20px; margin-top: 56px; }
+    .tile { background: var(--tile); border-radius: 28px; padding: 36px 32px; display: flex; flex-direction: column; justify-content: space-between; min-height: 220px; }
+    .tile.dark { background: var(--dark); color: #fff; }
+    .tile.dark .cap { color: #a1a1a6; }
+    .span-2 { grid-column: span 2; } .span-4 { grid-column: span 4; }
+    .tile .big { font-size: clamp(48px, 6vw, 80px); font-weight: 700; letter-spacing: -0.04em; line-height: 1; font-variant-numeric: tabular-nums; }
+    .span-2 .big { font-size: clamp(44px, 5vw, 68px); }
+    .tile .cap { font-size: 17px; color: var(--ink-2); margin-top: 14px; max-width: 360px; }
+    .tile .cap b { font-weight: 600; }
+    .tile.dark .cap b { color: #fff; }
 
-    /* Skills */
-    .skills { background: var(--gray-50); }
-    .skill-groups { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-    .skill-group { background: var(--white); border: 1px solid var(--gray-200); border-radius: 16px; padding: 32px; }
-    .skill-group h4 { font-family: var(--mono); font-size: 12px; font-weight: 500; color: var(--gray-500); letter-spacing: .1em; text-transform: uppercase; margin-bottom: 20px; }
-    .skill-list { display: flex; flex-wrap: wrap; gap: 8px; }
-    .skill {
-      font-size: 14px; font-weight: 500; padding: 8px 16px; border: 1px solid var(--gray-200);
-      border-radius: 999px; transition: background .2s, color .2s, border-color .2s; cursor: default;
-      transform-origin: 50% -8px;
-    }
-    .skill:hover { background: var(--black); color: var(--white); border-color: var(--black); }
+    /* ---------- Experience ---------- */
+    .roles { margin-top: 56px; display: grid; gap: 20px; }
+    .role-card { background: var(--tile); border-radius: 28px; padding: 44px 48px; display: grid; grid-template-columns: 240px 1fr; gap: 40px; }
+    .role-card .when { font-size: 14px; color: var(--ink-2); }
+    .role-card .org { font-size: 21px; font-weight: 600; letter-spacing: -0.02em; margin-top: 6px; line-height: 1.2; }
+    .role-card .place { font-size: 14px; color: var(--ink-3); margin-top: 4px; }
+    .now { display: inline-block; margin-top: 14px; font-size: 12px; font-weight: 600; color: #fff; background: var(--ink); padding: 3px 10px; border-radius: 980px; }
+    .role-card h3 { font-size: 28px; font-weight: 700; letter-spacing: -0.025em; line-height: 1.15; margin-bottom: 18px; }
+    .role-card ul { list-style: none; display: grid; gap: 12px; }
+    .role-card li { font-size: 17px; color: var(--ink-2); padding-left: 20px; position: relative; }
+    .role-card li::before { content: ""; position: absolute; left: 2px; top: .7em; width: 6px; height: 6px; border-radius: 50%; background: var(--line); }
+    .role-card li b { color: var(--ink); font-weight: 600; }
+    .stack { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+    .stack span { font-size: 12px; color: var(--ink-2); background: #fff; border-radius: 980px; padding: 5px 12px; }
 
-    /* Contact */
-    .contact { background: var(--black); color: var(--white); text-align: center; padding: 140px 0 120px; }
-    .contact .section-num { color: var(--gray-500); }
-    .contact h2 { font-size: clamp(40px, 7vw, 80px); font-weight: 800; letter-spacing: -0.04em; line-height: 1; margin: 16px 0 24px; }
-    .contact p { color: var(--gray-400); font-size: 18px; max-width: 520px; margin: 0 auto 48px; }
-    .contact .btn { border-color: var(--white); }
-    .contact .btn-primary { background: var(--white); color: var(--black); }
-    .contact .btn-primary:hover { background: transparent; color: var(--white); }
-    .contact .btn-ghost { color: var(--white); }
-    .contact .btn-ghost:hover { background: var(--white); color: var(--black); }
-    .contact .btns { justify-content: center; }
-    footer {
-      background: var(--black); color: var(--gray-500); font-size: 13px;
-      border-top: 1px solid #222; padding: 28px 0;
-    }
-    footer .container { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-    footer a:hover { color: var(--white); }
+    /* ---------- Education + Skills ---------- */
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 56px; }
+    .edu { background: var(--tile); border-radius: 28px; padding: 44px; min-height: 260px; display: flex; flex-direction: column; justify-content: space-between; }
+    .edu .deg { font-size: 14px; color: var(--ink-2); }
+    .edu h3 { font-size: 32px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; margin: 10px 0 6px; }
+    .edu .when { font-size: 17px; color: var(--ink-2); }
+    .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 56px; }
+    .sk { background: var(--tile); border-radius: 28px; padding: 36px; }
+    .sk h4 { font-size: 14px; font-weight: 600; color: var(--ink-2); margin-bottom: 16px; }
+    .sk ul { list-style: none; display: grid; gap: 8px; }
+    .sk li { font-size: 21px; font-weight: 600; letter-spacing: -0.02em; }
 
-    /* Reveal on scroll */
-    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
-    .reveal.visible { opacity: 1; transform: none; }
-    @media (prefers-reduced-motion: reduce) {
-      .reveal { opacity: 1; transform: none; transition: none; }
-      html { scroll-behavior: auto; }
-      .dot, .scroll-hint::after { animation: none; }
-    }
+    /* ---------- Contact ---------- */
+    .contact { background: var(--dark); color: #fff; text-align: center; padding: 160px 0 140px; }
+    .contact .headline { font-size: clamp(48px, 8vw, 96px); }
+    .contact .subhead { color: #a1a1a6; margin: 20px auto 0; }
+    .contact .ctas { margin-top: 44px; display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .contact .btn-dark { background: #fff; color: #000; }
+    .contact .btn-dark:hover { background: #e8e8ed; }
+    .contact .btn-line { border-color: #fff; color: #fff; }
+    .contact .btn-line:hover { background: #fff; color: #000; }
+    footer { background: var(--dark); color: #86868b; font-size: 12px; }
+    footer .wrap { border-top: 1px solid #333; padding: 22px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    footer a:hover { color: #fff; text-decoration: underline; }
 
-    /* Responsive */
-    @media (max-width: 860px) {
-      .about-grid, .edu-grid { grid-template-columns: 1fr; gap: 40px; }
-      .skill-groups { grid-template-columns: 1fr; }
-      .job { grid-template-columns: 1fr; gap: 12px; }
+    /* ---------- Responsive ---------- */
+    @media (max-width: 900px) {
+      .pipe-grid { grid-template-columns: 1fr; gap: 20px; }
+      .steps { order: 2; }
+      .step { display: none; padding: 0; }
+      .step.on { display: block; }
+      .step .bar { display: none; }
+      .step.on p { margin-top: 6px; }
+      .step h3 { font-size: 21px; }
+      .bento { grid-template-columns: 1fr 1fr; }
+      .span-2, .span-4 { grid-column: span 1; }
+      .span-wide-m { grid-column: span 2; }
+      .role-card { grid-template-columns: 1fr; gap: 16px; padding: 36px 28px; }
+      .two, .skills-grid { grid-template-columns: 1fr; }
       section { padding: 88px 0; }
     }
-    @media (max-width: 720px) {
-      .menu-btn { display: block; }
+    @media (max-width: 734px) {
       .nav-links {
-        position: absolute; top: 64px; left: 0; right: 0; flex-direction: column; gap: 0;
-        background: var(--white); border-bottom: 1px solid var(--gray-200);
-        max-height: 0; overflow: hidden; transition: max-height .3s;
+        position: fixed; top: 44px; left: 0; right: 0; flex-direction: column; gap: 0;
+        background: rgba(255,255,255,.97); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+        padding: 0 22px; max-height: 0; overflow: hidden; transition: max-height .4s var(--ease), padding .4s var(--ease);
       }
-      .nav-links.open { max-height: 400px; }
-      .nav-links li a { display: block; padding: 16px 24px; }
-      .nav-links a::after { display: none; }
-      .menu-btn.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-      .menu-btn.open span:nth-child(2) { opacity: 0; }
-      .menu-btn.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-      .stat .num { font-size: 28px; }
+      .nav-links.open { max-height: 360px; padding: 12px 22px 24px; }
+      .nav-links a { display: block; font-size: 24px; font-weight: 600; padding: 8px 0; color: var(--ink); }
+      .nav-cta { display: none; }
+      .menu-btn { display: block; }
+      .menu-btn.open span:nth-child(1) { transform: translateY(3.25px) rotate(45deg); }
+      .menu-btn.open span:nth-child(2) { transform: translateY(-3.25px) rotate(-45deg); }
+      .bento { grid-template-columns: 1fr; }
+      .span-wide-m { grid-column: span 1; }
+      .tile { min-height: 180px; }
+      .tbl { font-size: 11.5px; }
+      .tbl td, .tbl th { padding-left: 4px; padding-right: 4px; }
+      .chart svg { height: 80px; }
+      .win-body { padding: 14px; }
+    }
+    @media (max-height: 760px) and (min-width: 901px) {
+      .tbl td { padding-top: 4px; padding-bottom: 4px; }
+      .chart svg { height: 90px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; transition: none; }
     }
   </style>
 </head>
 <body>
-  <div id="progress"></div>
 
-  <nav id="nav">
-    <div class="container nav-inner">
-      <a href="#top" class="logo">RH.</a>
-      <button class="menu-btn" id="menuBtn" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+  <nav>
+    <div class="nav-inner">
+      <a href="#top" class="logo">Ramiz Hajj</a>
       <ul class="nav-links" id="navLinks">
         <li><a href="#about">About</a></li>
+        <li><a href="#pipeline">What I Do</a></li>
         <li><a href="#experience">Experience</a></li>
         <li><a href="#education">Education</a></li>
         <li><a href="#skills">Skills</a></li>
-        <li><a href="#contact">Contact</a></li>
       </ul>
+      <a href="#contact" class="nav-cta">Contact</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Menu"><span></span><span></span></button>
     </div>
   </nav>
 
-  <!-- Hero -->
+  <!-- ================= HERO ================= -->
   <header class="hero" id="top">
-    <canvas id="field" aria-hidden="true"></canvas>
-    <div class="container">
-      <div class="eyebrow"><span class="dot"></span>San Diego, CA &nbsp;·&nbsp; Software &amp; Data Engineer</div>
-      <h1 aria-label="Ramiz Hajj">Ramiz<br /><span class="outline">Hajj.</span></h1>
-      <p class="lead">I build data pipelines, databases and analytics that turn terabytes of raw aerospace sensor data into tools engineers can use.</p>
-      <div class="btns">
-        <a class="btn btn-primary" href="https://github.com/ramizhajj1" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+    <div class="hero-inner" id="heroInner">
+      <div class="role">Software &amp; Data Engineer</div>
+      <h1 id="name" aria-label="Ramiz Hajj.">Ramiz Hajj.</h1>
+      <p class="tagline">I turn raw data into tools people can actually use.</p>
+      <div class="ctas">
+        <a class="btn btn-dark" href="https://github.com/ramizhajj1" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
           GitHub
         </a>
-        <a class="btn btn-ghost" href="https://www.linkedin.com/in/ramizhajj/" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
-          LinkedIn
-        </a>
-        <a class="btn btn-ghost" href="#contact">Get in touch</a>
+        <a class="btn btn-line" href="https://www.linkedin.com/in/ramizhajj/" target="_blank" rel="noopener">LinkedIn</a>
       </div>
     </div>
-    <div class="scroll-hint">SCROLL</div>
+    <a href="#about" class="scroll-cue" id="scrollCue">Scroll
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m3 6 5 5 5-5"/></svg>
+    </a>
   </header>
 
-  <!-- About -->
+  <!-- ================= ABOUT ================= -->
   <section id="about">
-    <div class="container">
-      <div class="section-head reveal"><span class="section-num">01</span><h2>About</h2><span class="line"></span></div>
-      <div class="about-grid">
-        <div class="about-text reveal">
-          <p>I'm a <strong>software engineer at Northrop Grumman</strong>, where I lead data engineering work for a major aerospace program: building ETL pipelines, designing databases, and delivering forecasts that help keep aircraft flying.</p>
-          <p>I earned my <strong>B.S. in Computer Science from UC San Diego</strong> and I'm pursuing an <strong>M.S. in Data Science at UCLA</strong>. Before Northrop, I did computer vision research at the <strong>Salk Institute</strong> on SLEAP, an open-source pose estimation tool.</p>
-          <p>I like problems where messy, inaccessible data becomes something people can act on.</p>
+    <div class="wrap">
+      <div class="eyebrow reveal">About</div>
+      <p class="statement" id="statement">I'm a software engineer at Northrop Grumman, where I lead data engineering for a major aerospace program. I build the pipelines, databases and dashboards that turn terabytes of raw flight data into answers. I studied Computer Science at UC San Diego, and I'm now earning my M.S. in Data Science at UCLA.</p>
+    </div>
+  </section>
+
+  <!-- ================= PIPELINE ================= -->
+  <section id="pipeline" class="pipeline">
+    <div class="wrap pipe-intro">
+      <div class="eyebrow reveal">What I do</div>
+      <h2 class="headline reveal d1">From raw bytes<br />to real answers.</h2>
+      <p class="subhead reveal d2">Scroll to run a pipeline like the ones I build every day.</p>
+    </div>
+    <div class="pipe-track" id="pipeTrack">
+      <div class="pipe-sticky">
+        <div class="wide pipe-grid">
+          <ol class="steps" id="steps">
+            <li class="step on">
+              <div class="bar"><i></i></div>
+              <h3><small>01</small>Extract</h3>
+              <p>Pull terabytes of binary flight sensor data off the aircraft. Raw bytes: nobody can read them yet.</p>
+            </li>
+            <li class="step">
+              <div class="bar"><i></i></div>
+              <h3><small>02</small>Transform</h3>
+              <p>A high-performance Python ETL pipeline decodes every frame into human-readable values. What took months now takes days.</p>
+            </li>
+            <li class="step">
+              <div class="bar"><i></i></div>
+              <h3><small>03</small>Load</h3>
+              <p>Clean rows land in an MSSQL database I designed: 18+ tables and millions of rows of per-second telemetry.</p>
+            </li>
+            <li class="step">
+              <div class="bar"><i></i></div>
+              <h3><small>04</small>Visualize</h3>
+              <p>Tableau dashboards and forecasts turn the data into decisions, like ordering parts before a failure happens.</p>
+            </li>
+          </ol>
+          <div class="window" aria-hidden="true">
+            <div class="win-bar"><div class="dots"><i></i><i></i><i></i></div><div class="win-title" id="winTitle">sensor_042.bin</div></div>
+            <div class="win-body">
+              <table class="tbl" id="tbl">
+                <thead id="thead" style="opacity:0"><tr><th>time</th><th>alt_ft</th><th>speed_kt</th><th>temp_c</th></tr></thead>
+                <tbody id="tbody"></tbody>
+              </table>
+              <div class="win-meta"><span id="metaL">0 bytes read</span><span class="chip" id="chip">✓ loaded · MSSQL</span></div>
+              <div class="chart">
+                <div class="lbl"><span>altitude · ft</span><span id="chartLbl">waiting for data…</span></div>
+                <svg viewBox="0 0 400 120" preserveAspectRatio="none">
+                  <line x1="0" y1="119.5" x2="400" y2="119.5" stroke="#ececf0" />
+                  <line x1="0" y1="60" x2="400" y2="60" stroke="#f3f3f6" />
+                  <path id="area" fill="#1d1d1f" opacity="0" />
+                  <path id="line" fill="none" stroke="#1d1d1f" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+                </svg>
+              </div>
+            </div>
+          </div>
         </div>
-        <div class="stats reveal">
-          <div class="stat"><div class="num" data-count="5" data-suffix="+ TB">0</div><div class="label">Sensor data processed</div></div>
-          <div class="stat"><div class="num" data-count="90" data-suffix="%">0</div><div class="label">Shorter test cycles</div></div>
-          <div class="stat"><div class="num" data-count="1000" data-suffix="+">0</div><div class="label">SLEAP users supported</div></div>
-          <div class="stat"><div class="num" data-count="18" data-suffix="+">0</div><div class="label">Database tables designed</div></div>
+      </div>
+    </div>
+    <p class="pipe-note">Simulated data, for illustration only.</p>
+  </section>
+
+  <!-- ================= NUMBERS ================= -->
+  <section id="impact">
+    <div class="wrap">
+      <div class="eyebrow reveal">Impact</div>
+      <h2 class="headline reveal d1">The numbers so far.</h2>
+      <div class="bento">
+        <div class="tile dark span-4 span-wide-m reveal">
+          <div class="big"><span data-count="5">0</span>+ TB</div>
+          <div class="cap">of binary flight sensor data processed by a <b>Python ETL pipeline</b> I led, cutting a months-long process to days.</div>
+        </div>
+        <div class="tile span-2 reveal d1">
+          <div class="big"><span data-count="90">0</span>%</div>
+          <div class="cap">shorter test cycles from automated UAV test scripts.</div>
+        </div>
+        <div class="tile span-2 reveal">
+          <div class="big"><span data-count="18">0</span>+</div>
+          <div class="cap">tables in an MSSQL telemetry database used across two programs.</div>
+        </div>
+        <div class="tile span-2 reveal d1">
+          <div class="big"><span data-count="1000">0</span>+</div>
+          <div class="cap">users on SLEAP, whose vision backend I moved to PyTorch.</div>
+        </div>
+        <div class="tile span-2 reveal d2">
+          <div class="big"><span data-count="3">0</span> yr</div>
+          <div class="cap">failure forecasts built from 4+ GB of maintenance data each month.</div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Experience -->
-  <section id="experience" class="experience">
-    <div class="container">
-      <div class="section-head reveal"><span class="section-num">02</span><h2>Experience</h2><span class="line"></span></div>
-      <div class="timeline">
+  <!-- ================= EXPERIENCE ================= -->
+  <section id="experience" style="padding-top:40px">
+    <div class="wrap">
+      <div class="eyebrow reveal">Experience</div>
+      <h2 class="headline reveal d1">Where I've worked.</h2>
+      <div class="roles">
 
-        <article class="job reveal">
-          <div class="job-meta">
-            <div class="date">Jan 2025 — Present</div>
-            <div class="loc">San Diego, CA</div>
+        <article class="role-card reveal">
+          <div>
+            <div class="when">Jan 2025 – Present</div>
+            <div class="org">Northrop Grumman</div>
+            <div class="place">San Diego, CA</div>
+            <span class="now">Current</span>
           </div>
           <div>
-            <h3>Associate Software Engineer <span class="badge">CURRENT</span></h3>
-            <div class="company">Northrop Grumman</div>
+            <h3>Associate Software Engineer</h3>
             <ul>
-              <li>Served as lead data engineer on a Python ETL pipeline processing 5+ TB of binary flight sensor data for a major aerospace program, cutting a months-long process down to days.</li>
-              <li>Architected an MSSQL database with 18+ tables and millions of rows of per-second telemetry, powering an application used by engineers across two programs.</li>
-              <li>Built an end-to-end Python pipeline that turns 4+ GB of monthly Excel and OCR-extracted PDF data into three-year forecasts that predict system failures and guide aircraft maintenance.</li>
-              <li>Delivered forecasts through 5+ automated Tableau dashboards, helping customers order parts ahead of need.</li>
-              <li>Contributed to an object detection and OCR pipeline that identifies document elements, extracts text and auto-aligns pages across a 1,000+ page technical manual.</li>
+              <li>Lead data engineer on a <b>Python ETL pipeline</b> processing 5+ TB of binary flight sensor data for a major aerospace program, cutting a months-long process to days.</li>
+              <li>Architected an <b>MSSQL database</b> with 18+ tables and millions of rows of per-second telemetry, powering an application used across two programs.</li>
+              <li>Built an end-to-end pipeline turning 4+ GB of monthly Excel and OCR-extracted PDF data into <b>three-year failure forecasts</b> that guide aircraft maintenance.</li>
+              <li>Delivered forecasts through <b>5+ automated Tableau dashboards</b>, helping customers order parts ahead of need.</li>
+              <li>Contributed to an <b>object detection and OCR pipeline</b> that extracts text and auto-aligns pages across a 1,000+ page technical manual.</li>
             </ul>
-            <div class="tags"><span class="tag">Python</span><span class="tag">MSSQL</span><span class="tag">ETL</span><span class="tag">Tableau</span><span class="tag">OCR</span><span class="tag">Computer Vision</span></div>
+            <div class="stack"><span>Python</span><span>MSSQL</span><span>Tableau</span><span>OCR</span><span>Computer Vision</span></div>
           </div>
         </article>
 
-        <article class="job reveal">
-          <div class="job-meta">
-            <div class="date">Jun 2024 — Jan 2025</div>
-            <div class="loc">San Diego, CA</div>
+        <article class="role-card reveal">
+          <div>
+            <div class="when">Jun 2024 – Jan 2025</div>
+            <div class="org">Northrop Grumman</div>
+            <div class="place">San Diego, CA</div>
           </div>
           <div>
             <h3>Software Engineering Intern</h3>
-            <div class="company">Northrop Grumman</div>
             <ul>
-              <li>Wrote Python scripts automating 20+ test cases that verify 60+ software requirements for unmanned aerial vehicle software, reducing test cycle length by 90%.</li>
-              <li>Developed unit tests with GoogleTest to verify software changes and requirement updates, covering edge cases.</li>
-              <li>Built a SQLite-backed dashboard that parsed automated HTML test reports and flagged timing discrepancies, helping debuggers resolve unexplained failed test runs.</li>
+              <li>Automated <b>20+ test cases</b> in Python, verifying 60+ requirements for unmanned aerial vehicle software and cutting test cycle length by <b>90%</b>.</li>
+              <li>Wrote <b>GoogleTest</b> unit tests to verify software changes and requirement updates, covering edge cases.</li>
+              <li>Built a <b>SQLite-backed dashboard</b> that parsed HTML test reports and flagged timing discrepancies to speed up debugging.</li>
             </ul>
-            <div class="tags"><span class="tag">Python</span><span class="tag">GoogleTest</span><span class="tag">SQLite</span><span class="tag">Test Automation</span></div>
+            <div class="stack"><span>Python</span><span>GoogleTest</span><span>SQLite</span></div>
           </div>
         </article>
 
-        <article class="job reveal">
-          <div class="job-meta">
-            <div class="date">Jan 2024 — Aug 2024</div>
-            <div class="loc">La Jolla, CA</div>
+        <article class="role-card reveal">
+          <div>
+            <div class="when">Jan 2024 – Aug 2024</div>
+            <div class="org">Salk Institute for Biological Studies</div>
+            <div class="place">La Jolla, CA</div>
           </div>
           <div>
             <h3>Research Intern</h3>
-            <div class="company">Salk Institute for Biological Studies</div>
             <ul>
-              <li>Migrated the computer vision backend of SLEAP, a pose estimation and tracking application used by 1,000+ users, from TensorFlow to PyTorch.</li>
-              <li>Developed and deployed a Google Cloud Platform web application for the CoSyNe conference, letting 300+ attendees use SLEAP remotely with no local installation.</li>
+              <li>Migrated the computer vision backend of <b>SLEAP</b>, a pose estimation and tracking app with 1,000+ users, from TensorFlow to <b>PyTorch</b>.</li>
+              <li>Deployed a <b>Google Cloud Platform</b> web app that let 300+ CoSyNe conference attendees use SLEAP with no local install.</li>
               <li>Designed and added interactive front-end components to the SLEAP application.</li>
             </ul>
-            <div class="tags"><span class="tag">PyTorch</span><span class="tag">TensorFlow</span><span class="tag">GCP</span><span class="tag">Computer Vision</span></div>
+            <div class="stack"><span>PyTorch</span><span>TensorFlow</span><span>GCP</span></div>
           </div>
         </article>
 
@@ -351,348 +433,268 @@
     </div>
   </section>
 
-  <!-- Education -->
-  <section id="education">
-    <div class="container">
-      <div class="section-head reveal"><span class="section-num">03</span><h2>Education</h2><span class="line"></span></div>
-      <div class="edu-grid">
-        <div class="edu-card reveal">
-          <div class="date">Expected Dec 2028</div>
-          <h3>University of California, Los Angeles</h3>
-          <div class="degree">M.S. in Engineering, Data Science</div>
-          <div class="loc">Los Angeles, CA</div>
+  <!-- ================= EDUCATION ================= -->
+  <section id="education" style="padding-top:40px">
+    <div class="wrap">
+      <div class="eyebrow reveal">Education</div>
+      <h2 class="headline reveal d1">Always learning.</h2>
+      <div class="two">
+        <div class="edu reveal">
+          <div class="deg">M.S. in Engineering, Data Science</div>
+          <div>
+            <h3>UCLA</h3>
+            <div class="when">Expected December 2028 · Los Angeles</div>
+          </div>
         </div>
-        <div class="edu-card reveal">
-          <div class="date">Dec 2024</div>
-          <h3>University of California, San Diego</h3>
-          <div class="degree">B.S. in Computer Science</div>
-          <div class="loc">La Jolla, CA</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Skills -->
-  <section id="skills" class="skills">
-    <div class="container">
-      <div class="section-head reveal"><span class="section-num">04</span><h2>Skills</h2><span class="line"></span></div>
-      <div class="skill-groups">
-        <div class="skill-group reveal">
-          <h4>Languages</h4>
-          <div class="skill-list"><span class="skill">Python</span><span class="skill">Java</span><span class="skill">SQL</span></div>
-        </div>
-        <div class="skill-group reveal">
-          <h4>Data &amp; ML</h4>
-          <div class="skill-list"><span class="skill">Pandas</span><span class="skill">scikit-learn</span><span class="skill">TensorFlow</span><span class="skill">PyTorch</span><span class="skill">Tableau</span></div>
-        </div>
-        <div class="skill-group reveal">
-          <h4>Tools &amp; Platforms</h4>
-          <div class="skill-list"><span class="skill">MSSQL</span><span class="skill">SQLite</span><span class="skill">Git</span><span class="skill">GCP</span><span class="skill">GoogleTest</span></div>
+        <div class="edu reveal d1">
+          <div class="deg">B.S. in Computer Science</div>
+          <div>
+            <h3>UC San Diego</h3>
+            <div class="when">December 2024 · La Jolla</div>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Contact -->
+  <!-- ================= SKILLS ================= -->
+  <section id="skills" style="padding-top:40px">
+    <div class="wrap">
+      <div class="eyebrow reveal">Skills</div>
+      <h2 class="headline reveal d1">The toolkit.</h2>
+      <div class="skills-grid">
+        <div class="sk reveal"><h4>Languages</h4><ul><li>Python</li><li>SQL</li><li>Java</li></ul></div>
+        <div class="sk reveal d1"><h4>Data &amp; ML</h4><ul><li>Pandas</li><li>scikit-learn</li><li>PyTorch</li><li>TensorFlow</li></ul></div>
+        <div class="sk reveal d2"><h4>Tools &amp; Platforms</h4><ul><li>MSSQL</li><li>Tableau</li><li>Git</li><li>Google Cloud</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
   <section id="contact" class="contact">
-    <div class="container"><div class="reveal">
-      <span class="section-num">05 — Contact</span>
-      <h2>Let's work together.</h2>
-      <p>I'm always open to conversations about data engineering, software and new opportunities.</p>
-      <div class="btns">
-        <a class="btn btn-primary" href="mailto:ramiz.hajj@gmail.com">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
-          Email me
-        </a>
-        <a class="btn btn-ghost" href="https://www.linkedin.com/in/ramizhajj/" target="_blank" rel="noopener">LinkedIn</a>
-        <a class="btn btn-ghost" href="https://github.com/ramizhajj1" target="_blank" rel="noopener">GitHub</a>
+    <div class="wrap">
+      <h2 class="headline reveal">Let's talk.</h2>
+      <p class="subhead reveal d1">Open to conversations about data engineering, software and new opportunities.</p>
+      <div class="ctas reveal d2">
+        <a class="btn btn-dark" href="mailto:ramiz.hajj@gmail.com">Email me</a>
+        <a class="btn btn-line" href="https://www.linkedin.com/in/ramizhajj/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn btn-line" href="https://github.com/ramizhajj1" target="_blank" rel="noopener">GitHub</a>
       </div>
-    </div></div>
+    </div>
   </section>
-
   <footer>
-    <div class="container">
-      <span>© <span id="year"></span> Ramiz Hajj</span>
-      <span><a href="https://github.com/ramizhajj1" target="_blank" rel="noopener">github.com/ramizhajj1</a></span>
+    <div class="wrap">
+      <span>© <span id="year"></span> Ramiz Hajj. San Diego, CA.</span>
+      <span><a href="https://github.com/ramizhajj1" target="_blank" rel="noopener">GitHub</a> &nbsp;·&nbsp; <a href="https://www.linkedin.com/in/ramizhajj/" target="_blank" rel="noopener">LinkedIn</a> &nbsp;·&nbsp; <a href="mailto:ramiz.hajj@gmail.com">Email</a></span>
     </div>
   </footer>
 
   <script>
+  (() => {
+    const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+    const ease = t => 1 - Math.pow(1 - t, 3);
+    // Deterministic hash, so scrubbing backwards shows the same frames
+    const hash = (a, b, c) => { let h = (a * 374761393 + b * 668265263 + c * 1274126177) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); return (h ^ (h >>> 16)) >>> 0; };
+    const HEX = '0123456789ABCDEF';
+
     document.getElementById('year').textContent = new Date().getFullYear();
 
-    // Nav border on scroll
-    const nav = document.getElementById('nav');
-    const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 10);
-    window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
-
-    // Mobile menu
-    const menuBtn = document.getElementById('menuBtn');
-    const navLinks = document.getElementById('navLinks');
+    /* ---------- Mobile menu ---------- */
+    const menuBtn = document.getElementById('menuBtn'), navLinks = document.getElementById('navLinks');
     menuBtn.addEventListener('click', () => { navLinks.classList.toggle('open'); menuBtn.classList.toggle('open'); });
     navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { navLinks.classList.remove('open'); menuBtn.classList.remove('open'); }));
 
-    // Reveal on scroll + count-up stats
+    /* ---------- Active nav ---------- */
+    const navAs = [...navLinks.querySelectorAll('a')];
+    const spy = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) navAs.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+    }), { rootMargin: '-45% 0px -50% 0px' });
+    document.querySelectorAll('section[id]').forEach(s => spy.observe(s));
+
+    /* ---------- Reveal + counters ---------- */
     const countUp = el => {
-      const target = +el.dataset.count, suffix = el.dataset.suffix || '';
-      const start = performance.now(), dur = 1400;
+      const target = +el.dataset.count, t0 = performance.now(), dur = 1600;
       const tick = now => {
-        const p = Math.min((now - start) / dur, 1), eased = 1 - Math.pow(1 - p, 3);
-        el.textContent = Math.round(target * eased).toLocaleString() + suffix;
+        const p = clamp((now - t0) / dur);
+        el.textContent = Math.round(target * ease(p)).toLocaleString();
         if (p < 1) requestAnimationFrame(tick);
       };
-      requestAnimationFrame(tick);
+      REDUCED ? (el.textContent = target.toLocaleString()) : requestAnimationFrame(tick);
     };
-    const io = new IntersectionObserver(entries => {
-      entries.forEach(e => {
-        if (!e.isIntersecting) return;
-        e.target.classList.add('visible');
-        e.target.querySelectorAll('[data-count]').forEach(countUp);
-        io.unobserve(e.target);
-      });
-    }, { threshold: 0.15 });
-    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+    const rio = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('in');
+      e.target.querySelectorAll('[data-count]').forEach(countUp);
+      rio.unobserve(e.target);
+    }), { threshold: 0.2, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.reveal').forEach(el => rio.observe(el));
 
-    // Active nav link
-    const sections = [...document.querySelectorAll('section[id]')];
-    const links = [...navLinks.querySelectorAll('a')];
-    const spy = new IntersectionObserver(entries => {
-      entries.forEach(e => {
-        if (e.isIntersecting) links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id));
-      });
-    }, { rootMargin: '-45% 0px -50% 0px' });
-    sections.forEach(s => spy.observe(s));
-
-    /* =====================================================================
-       Scroll physics
-       One requestAnimationFrame loop measures scroll velocity and
-       acceleration, then steps a set of damped springs:
-         1. Hero dot field   - a spring lattice; scrolling sends a travelling
-                               wave through it, the cursor pushes dots away
-         2. Hero name        - each letter is a spring-mass that trails behind
-                               fast scrolls and wobbles back into place
-         3. Section skew     - content shears with scroll speed, jelly settle
-         4. Skill pendulums  - pills hang from their top edge and swing when
-                               scrolling speeds up or stops
-         5. Gravity headline - contact heading words drop in and bounce
-         6. Progress bar + magnetic buttons
-       ===================================================================== */
-    const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const FINE = matchMedia('(pointer: fine)').matches;
-    const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-    // Semi-implicit Euler damped spring toward `target`
-    const spring = (s, target, k, c, dt, f = 0) => {
-      s.v += (-k * (s.x - target) - c * s.v + f) * dt;
-      s.x += s.v * dt;
-    };
-    const S = () => ({ x: 0, v: 0 });
-    const setT = (el, t) => { if (el._t !== t) { el.style.transform = t; el._t = t; } };
-
-    const pointer = { x: -1e4, y: -1e4 };
-    addEventListener('pointermove', e => { pointer.x = e.clientX; pointer.y = e.clientY; }, { passive: true });
-    document.documentElement.addEventListener('pointerleave', () => { pointer.x = pointer.y = -1e4; });
-
-    // ---------- 1. Dot field ----------
-    const cv = document.getElementById('field');
-    const ctx = cv.getContext('2d');
-    let dots = [], FW = 0, FH = 0;
-    function buildField() {
-      const r = cv.getBoundingClientRect();
-      const dpr = Math.min(devicePixelRatio || 1, 2);
-      FW = r.width; FH = r.height;
-      cv.width = FW * dpr; cv.height = FH * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      dots = [];
-      const g = FW < 720 ? 28 : 34;
-      for (let y = g / 2; y < FH; y += g) for (let x = g / 2; x < FW; x += g) {
-        const nx = x / FW - 0.72, ny = y / FH - 0.42;
-        const m = 1 - Math.hypot(nx * 1.25, ny * 1.5) * 1.55;   // radial fade, like the old grid mask
-        if (m > 0.03) dots.push({ ox: x, oy: y, x: 0, y: 0, vx: 0, vy: 0, m });
-      }
-    }
-    function drawField(dt, t, vel) {
-      ctx.clearRect(0, 0, FW, FH);
-      const mx = pointer.x, my = pointer.y + scrollY;    // hero sits at page top
-      const amp = clamp(vel * 0.03, -46, 46);
-      const R = 150, R2 = R * R;
-      ctx.fillStyle = '#0a0a0a';
-      for (const d of dots) {
-        // travelling wave whose height follows scroll speed
-        const ty = amp * Math.sin(d.ox * 0.011 - t * 5 + d.oy * 0.004);
-        let fx = -90 * d.x - 9 * d.vx;
-        let fy = -90 * (d.y - ty) - 9 * d.vy;
-        const dx = d.ox + d.x - mx, dy = d.oy + d.y - my, q = dx * dx + dy * dy;
-        if (q < R2 && q > 1) {
-          const dist = Math.sqrt(q), f = (1 - dist / R) ** 2 * 5200;
-          fx += dx / dist * f; fy += dy / dist * f;
-        }
-        d.vx += fx * dt; d.vy += fy * dt;
-        d.x += d.vx * dt; d.y += d.vy * dt;
-        const disp = Math.min(Math.hypot(d.x, d.y) / 18, 1);
-        ctx.globalAlpha = d.m * (0.16 + disp * 0.6);
-        const rad = 1.05 + disp * 1.4;
-        ctx.beginPath(); ctx.arc(d.ox + d.x, d.oy + d.y, rad, 0, 6.2832); ctx.fill();
-      }
-      ctx.globalAlpha = 1;
-    }
-    buildField();
-
-    if (REDUCED) {
-      drawField(0, 0, 0);
-      addEventListener('resize', () => { buildField(); drawField(0, 0, 0); });
-    } else {
-      // ---------- 2. Hero letters ----------
-      const h1 = document.querySelector('.hero h1');
-      const splitChars = el => [...el.childNodes].forEach(n => {
-        if (n.nodeType === 3) {
-          const frag = document.createDocumentFragment();
-          for (const c of n.textContent) {
-            if (!c.trim()) { frag.append(c); continue; }
-            const s = document.createElement('span');
-            s.className = 'ch'; s.textContent = c; s.setAttribute('aria-hidden', 'true');
-            frag.append(s);
-          }
-          n.replaceWith(frag);
-        } else if (n.nodeType === 1 && n.tagName !== 'BR') splitChars(n);
-      });
-      splitChars(h1);
-      const chars = [...h1.querySelectorAll('.ch')].map((el, i) => ({
-        el, x: S(), y: S(), r: S(), bx: 0, by: 0,
-        lag: 0.55 + (i % 5) * 0.18 + Math.random() * 0.25,    // heavier letters trail further
-        spin: (Math.random() - 0.5) * 2
-      }));
-      const measureChars = () => chars.forEach(c => {
-        const r = c.el.getBoundingClientRect();
-        c.bx = r.left + r.width / 2 - c.x.x;
-        c.by = r.top + scrollY + r.height / 2 - c.y.x;
-      });
-
-      // ---------- 3. Section skew ----------
-      const skewEls = [...document.querySelectorAll('section > .container')];
-      const skew = S();
-
-      // ---------- 4. Pendulum pills ----------
-      const pills = [...document.querySelectorAll('.skill, .tag')].map(el => {
-        const p = { el, a: S(), dir: (Math.random() < 0.5 ? -1 : 1) * (0.6 + Math.random() * 0.8), on: false };
-        el.addEventListener('pointerenter', e => { p.a.v += clamp(e.movementX * 9, -260, 260) || p.dir * 120; });
-        return p;
-      });
-      const pillIO = new IntersectionObserver(es => es.forEach(e => {
-        const p = pills.find(p => p.el === e.target); if (p) p.on = e.isIntersecting;
-      }));
-      pills.forEach(p => pillIO.observe(p.el));
-
-      // ---------- 5. Gravity headline ----------
-      const h2 = document.querySelector('.contact h2');
-      const text = h2.textContent;
-      h2.setAttribute('aria-label', text);
-      h2.textContent = '';
-      const words = text.split(' ').map((w, i, arr) => {
+    /* ---------- Hero name: decodes from binary once on load ---------- */
+    const nameEl = document.getElementById('name');
+    const finalName = nameEl.textContent;
+    if (!REDUCED) {
+      nameEl.textContent = '';
+      const letters = [...finalName].map(ch => {
         const s = document.createElement('span');
-        s.className = 'word'; s.setAttribute('aria-hidden', 'true');
-        s.textContent = w + (i < arr.length - 1 ? ' ' : '');
-        h2.append(s);
-        s.style.opacity = '0';
-        return { el: s, y: -180, vy: 0, delay: i * 0.11, tilt: (i % 2 ? 1 : -1) * (4 + Math.random() * 5), done: false };
+        s.className = 'c'; s.setAttribute('aria-hidden', 'true'); s.textContent = ch === ' ' ? ' ' : ch;
+        nameEl.append(s);
+        return { s, ch };
       });
-      let dropStart = null;
-      new IntersectionObserver((es, o) => es.forEach(e => {
-        if (e.isIntersecting) { dropStart = performance.now() / 1000; o.disconnect(); }
-      }), { threshold: 0.6 }).observe(h2);
-
-      // ---------- 6. Progress + magnetic buttons ----------
-      const bar = document.getElementById('progress');
-      const prog = S();
-      const mags = [...document.querySelectorAll('.btn')].map(b => {
-        const m = { el: b, x: S(), y: S(), tx: 0, ty: 0 };
-        if (FINE) {
-          b.addEventListener('pointermove', e => {
-            const r = b.getBoundingClientRect();
-            m.tx = (e.clientX - (r.left - m.x.x) - r.width / 2) * 0.28;
-            m.ty = (e.clientY - (r.top - m.y.x) - r.height / 2) * 0.4;
+      const run = () => {
+        letters.forEach(c => { c.s.style.width = c.s.getBoundingClientRect().width + 'px'; }); // lock widths: no layout jitter
+        const t0 = performance.now(), dur = 1100;
+        const tick = now => {
+          const p = clamp((now - t0) / dur);
+          letters.forEach((c, i) => {
+            if (c.ch === ' ') return;
+            const done = p > 0.15 + (i / letters.length) * 0.75;
+            c.s.textContent = done ? c.ch : ((hash(i, Math.floor(now / 70), 7) & 1) ? '1' : '0');
+            c.s.classList.toggle('bin', !done);
           });
-          b.addEventListener('pointerleave', () => { m.tx = m.ty = 0; });
+          if (p < 1) requestAnimationFrame(tick);
+          else letters.forEach(c => { c.s.style.width = ''; });
+        };
+        requestAnimationFrame(tick);
+      };
+      (document.fonts ? document.fonts.ready : Promise.resolve()).then(run);
+    }
+
+    /* ---------- About statement: split into words ---------- */
+    const st = document.getElementById('statement');
+    st.innerHTML = st.textContent.trim().split(/\s+/).map(w => `<span class="w">${w}</span>`).join(' ');
+    const words = [...st.querySelectorAll('.w')];
+
+    /* ---------- Pipeline table ---------- */
+    const rowsData = [
+      ['00:00:01', '12,480', '312', '-8.4'],
+      ['00:00:02', '12,512', '314', '-8.5'],
+      ['00:00:03', '12,561', '315', '-8.7'],
+      ['00:00:04', '12,603', '317', '-8.8'],
+      ['00:00:05', '12,640', '318', '-9.0'],
+      ['00:00:06', '12,688', '318', '-9.1'],
+      ['00:00:07', '12,731', '320', '-9.3'],
+    ];
+    const tbody = document.getElementById('tbody');
+    const cells = [];
+    rowsData.forEach((row, r) => {
+      const tr = document.createElement('tr');
+      row.forEach((val, c) => {
+        const td = document.createElement('td');
+        const raw = [...val].map((_, k) => HEX[hash(r, c, k) % 16]).join('');
+        td.textContent = raw;
+        tr.append(td);
+        cells.push({ td, val, raw, r, c, state: '' });
+      });
+      tbody.append(tr);
+    });
+    const trs = [...tbody.children];
+    const tbl = document.getElementById('tbl'), thead = document.getElementById('thead');
+    const winTitle = document.getElementById('winTitle'), metaL = document.getElementById('metaL');
+    const chip = document.getElementById('chip'), chartLbl = document.getElementById('chartLbl');
+    const steps = [...document.querySelectorAll('.step')];
+    const bars = steps.map(s => s.querySelector('.bar i'));
+    const track = document.getElementById('pipeTrack');
+
+    // Chart path: a smooth climb with light turbulence
+    const pts = Array.from({ length: 60 }, (_, i) => [
+      i / 59 * 400,
+      104 - (1 - Math.exp(-i / 18)) * 78 - Math.sin(i * 0.9) * 3 - Math.sin(i * 0.31) * 4
+    ]);
+    const d = pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ');
+    const line = document.getElementById('line'), area = document.getElementById('area');
+    line.setAttribute('d', d);
+    area.setAttribute('d', d + ' L400 120 L0 120 Z');
+    const len = line.getTotalLength();
+    line.style.strokeDasharray = len;
+    line.style.strokeDashoffset = len;
+
+    // Clicking a step jumps to that stage
+    steps.forEach((s, i) => s.addEventListener('click', () => {
+      const top = track.getBoundingClientRect().top + scrollY;
+      const span = track.offsetHeight - innerHeight;
+      scrollTo({ top: top + span * (i + 0.6) / 4, behavior: REDUCED ? 'auto' : 'smooth' });
+    }));
+
+    const titles = ['sensor_042.bin', 'etl_decode.py', 'telemetry.flight_data', 'dashboard'];
+    let lastStage = -1;
+    function renderPipeline(p) {
+      const stage = Math.min(3, Math.floor(p * 4));
+      if (stage !== lastStage) {
+        steps.forEach((s, i) => s.classList.toggle('on', i === stage));
+        winTitle.textContent = titles[stage];
+        lastStage = stage;
+      }
+      bars.forEach((b, i) => b.style.transform = `scaleX(${clamp(p * 4 - i)})`);
+
+      // 1. Extract: raw rows stream in
+      const e = clamp(p / 0.2);
+      trs.forEach((tr, i) => tr.style.opacity = (0.08 + 0.92 * clamp(e * trs.length - i)).toFixed(2));
+
+      // 2. Transform: each cell decodes left to right, staggered
+      const t = clamp((p - 0.25) / 0.22);
+      const frame = Math.floor(p * 400);
+      cells.forEach((cell, idx) => {
+        const s = (cell.r * 4 + cell.c) / cells.length * 0.6;
+        const k = clamp((t - s) / 0.4);
+        let txt, state = '';
+        if (k <= 0) txt = cell.raw;
+        else if (k >= 1) { txt = cell.val; state = 'done'; }
+        else {
+          const n = Math.floor(k * cell.val.length);
+          txt = cell.val.slice(0, n) + [...cell.raw.slice(n)].map((_, j) => HEX[hash(idx, j + n, frame) % 16]).join('');
         }
-        return m;
+        if (cell.td.textContent !== txt) cell.td.textContent = txt;
+        if (cell.state !== state) { cell.td.className = state; cell.state = state; }
       });
 
-      // ---------- Main loop ----------
-      let lastT = performance.now(), lastY = scrollY, vel = 0, prevVel = 0, acc = 0;
-      function frame(now) {
-        const dt = clamp((now - lastT) / 1000, 1 / 240, 1 / 30);
-        const t = now / 1000;
-        lastT = now;
-        const y = scrollY;
-        vel += ((y - lastY) / dt - vel) * Math.min(1, dt * 14);   // smoothed px/s
-        lastY = y;
-        acc += ((vel - prevVel) / dt - acc) * Math.min(1, dt * 10); // smoothed px/s²
-        prevVel = vel;
-        const vh = innerHeight;
+      // 3. Load
+      const l = clamp((p - 0.5) / 0.2);
+      thead.style.opacity = clamp(l * 3).toFixed(2);
+      tbl.classList.toggle('loaded', l > 0.3);
+      chip.classList.toggle('show', l > 0.5);
+      if (p < 0.25) metaL.textContent = e === 0 ? '0 bytes read' : (ease(e) * 5.2).toFixed(1) + ' TB read';
+      else if (p < 0.5) metaL.textContent = `decoding · ${Math.round(t * 100)}%`;
+      else metaL.textContent = `${Math.round(ease(l) * 2592000).toLocaleString()} rows`;
 
-        // 1 + 2: hero (only while visible)
-        if (y < FH) {
-          drawField(dt, t, vel);
-          for (const c of chars) {
-            let tx = 0;
-            let ty = clamp(vel * 0.03 * c.lag, -90, 90);
-            let tr = clamp(vel * 0.005 * c.spin, -16, 16);
-            if (FINE) {
-              const dx = c.bx + c.x.x - pointer.x, dy = c.by - y + c.y.x - pointer.y, d = Math.hypot(dx, dy);
-              if (d < 170 && d > 0.5) {
-                const f = (1 - d / 170) ** 2 * 80;
-                tx += dx / d * f; ty += dy / d * f; tr += dx / d * f * 0.2;
-              }
-            }
-            spring(c.x, tx, 170, 11, dt);
-            spring(c.y, ty, 140, 9, dt);
-            spring(c.r, tr, 120, 8, dt);
-            setT(c.el, `translate3d(${c.x.x.toFixed(1)}px,${c.y.x.toFixed(1)}px,0) rotate(${c.r.x.toFixed(2)}deg)`);
-          }
-        }
-
-        // 3: skew
-        spring(skew, clamp(vel * 0.0011, -1.8, 1.8), 90, 9, dt);
-        const sk = Math.abs(skew.x) < 0.01 ? '' : `skewY(${skew.x.toFixed(2)}deg)`;
-        for (const el of skewEls) setT(el, sk);
-
-        // 4: pendulums - inertial torque from scroll acceleration
-        const torque = clamp(acc * 0.06, -1800, 1800);
-        for (const p of pills) {
-          if (!p.on && Math.abs(p.a.x) < 0.05) continue;
-          spring(p.a, 0, 150, 4.5, dt, torque * p.dir);
-          p.a.x = clamp(p.a.x, -35, 35);
-          setT(p.el, Math.abs(p.a.x) < 0.05 ? '' : `rotate(${p.a.x.toFixed(2)}deg)`);
-        }
-
-        // 5: gravity headline
-        if (dropStart !== null) for (const w of words) {
-          if (w.done || t - dropStart < w.delay) continue;
-          w.vy += 3200 * dt; w.y += w.vy * dt;
-          if (w.y > 0) {
-            w.y = 0; w.vy = -w.vy * 0.38;
-            if (Math.abs(w.vy) < 70) { w.vy = 0; w.done = true; }
-          }
-          w.el.style.opacity = clamp(1 + w.y / 180, 0, 1).toFixed(2);
-          setT(w.el, w.done ? '' : `translateY(${w.y.toFixed(1)}px) rotate(${(w.y / -180 * w.tilt).toFixed(2)}deg)`);
-        }
-
-        // 6: progress bar + magnets
-        const max = document.documentElement.scrollHeight - vh;
-        spring(prog, max > 0 ? y / max : 0, 140, 22, dt);
-        setT(bar, `scaleX(${clamp(prog.x, 0, 1).toFixed(4)})`);
-        for (const m of mags) {
-          spring(m.x, m.tx, 200, 14, dt);
-          spring(m.y, m.ty, 200, 14, dt);
-          setT(m.el, Math.abs(m.x.x) + Math.abs(m.y.x) < 0.05 ? '' : `translate(${m.x.x.toFixed(1)}px,${m.y.x.toFixed(1)}px)`);
-        }
-
-        requestAnimationFrame(frame);
-      }
-
-      measureChars();
-      document.fonts && document.fonts.ready.then(() => { measureChars(); });
-      addEventListener('resize', () => { buildField(); measureChars(); });
-      requestAnimationFrame(frame);
+      // 4. Visualize
+      const v = clamp((p - 0.72) / 0.2);
+      line.style.strokeDashoffset = (len * (1 - ease(v))).toFixed(1);
+      line.style.opacity = v > 0 ? 1 : 0;
+      area.setAttribute('opacity', (ease(v) * 0.06).toFixed(3));
+      chartLbl.textContent = v <= 0 ? 'waiting for data…' : v < 1 ? 'rendering…' : 'forecast ready ✓';
     }
+
+    /* ---------- Scroll loop: everything maps directly to scroll position (no physics) ---------- */
+    const heroInner = document.getElementById('heroInner'), cue = document.getElementById('scrollCue');
+    let ticking = false;
+    function update() {
+      ticking = false;
+      const vh = innerHeight, y = scrollY;
+
+      // Hero recedes as you scroll away
+      const h = clamp(y / (vh * 0.7));
+      if (!REDUCED) {
+        heroInner.style.transform = `translateY(${(h * -40).toFixed(1)}px) scale(${(1 - h * 0.06).toFixed(4)})`;
+        heroInner.style.opacity = (1 - h * 1.1).toFixed(3);
+      }
+      cue.style.opacity = y > 40 ? 0 : 1;
+
+      // Statement words light up in reading order
+      const r = st.getBoundingClientRect();
+      const sp = clamp((vh * 0.8 - r.top) / (r.height + vh * 0.25));
+      const lit = Math.floor(sp * words.length * 1.02);
+      words.forEach((w, i) => w.classList.toggle('on', i < lit));
+
+      // Pipeline progress
+      const tr = track.getBoundingClientRect();
+      renderPipeline(clamp(-tr.top / (track.offsetHeight - vh)));
+    }
+    const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+    addEventListener('scroll', onScroll, { passive: true });
+    addEventListener('resize', onScroll);
+    update();
+  })();
   </script>
 </body>
 </html>
